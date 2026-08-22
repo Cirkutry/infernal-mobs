@@ -1,14 +1,14 @@
 name: InfernalMobsReloaded
-main: jacob_vejvoda.infernal_mobs.InfernalMobs
+main: dev.is_a.kre0lidge.infernalmobs.InfernalMobs
 version: 1.0
-api-version: 1.21.7
+api-version: 1.21.11
 authors: [Eliminator, Kre0lidge]
-description: Add Infernal Mobs with special abilities to your server!
+description: Reloaded Infernal Mobs makes mobs in your server have special abilities!
 
 commands:
   infernalmobs:
     aliases: [im]
-    description: "Base command for Infernal Mobs."
+    description: "Base command for Infernal Mobs"
     usage: /<command>
     permission: infernal.commands
-    permission-message: "You do not have permission to use this command"
+    permission-message: "You do not have permission to use this command!"
