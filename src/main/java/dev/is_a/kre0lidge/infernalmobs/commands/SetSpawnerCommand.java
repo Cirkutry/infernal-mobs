@@ -1,14 +1,15 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
+
 import org.bukkit.Material;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 
 public class SetSpawnerCommand extends BaseCommand {
 
@@ -44,9 +45,7 @@ public class SetSpawnerCommand extends BaseCommand {
             } catch (IOException e) {
                 plugin.getLogger().log(Level.SEVERE, "Failed to save spawner data!", e);
             }
-            sender.sendMessage(
-                    localeManager.getMessage(
-                            "commands.setspawner.success", String.valueOf(delaySeconds)));
+            sender.sendMessage(localeManager.getMessage("commands.setspawner.success", String.valueOf(delaySeconds)));
         } else {
             sender.sendMessage(localeManager.getMessage("commands.setspawner.not_spawner"));
         }

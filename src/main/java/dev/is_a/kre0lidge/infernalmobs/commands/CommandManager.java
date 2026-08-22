@@ -1,14 +1,15 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 
 public class CommandManager implements TabExecutor {
     private final InfernalMobs plugin;
@@ -38,8 +39,7 @@ public class CommandManager implements TabExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        if ((cmd.getName().equalsIgnoreCase("infernalmobs"))
-                || (cmd.getName().equalsIgnoreCase("im"))) {
+        if ((cmd.getName().equalsIgnoreCase("infernalmobs")) || (cmd.getName().equalsIgnoreCase("im"))) {
             try {
                 if (!sender.hasPermission("infernalmobs.commands")) {
                     sender.sendMessage(localeManager.getMessage("commands.no-permission"));
@@ -70,10 +70,8 @@ public class CommandManager implements TabExecutor {
     }
 
     @Override
-    public List<String> onTabComplete(
-            CommandSender sender, Command cmd, String label, String[] args) {
-        if ((cmd.getName().equalsIgnoreCase("infernalmobs"))
-                || (cmd.getName().equalsIgnoreCase("im"))) {
+    public List<String> onTabComplete(CommandSender sender, Command cmd, String label, String[] args) {
+        if ((cmd.getName().equalsIgnoreCase("infernalmobs")) || (cmd.getName().equalsIgnoreCase("im"))) {
             if (!sender.hasPermission("infernalmobs.commands")) {
                 return new ArrayList<>();
             }
@@ -84,8 +82,7 @@ public class CommandManager implements TabExecutor {
 
                 for (String commandName : commands.keySet()) {
                     BaseCommand command = commands.get(commandName);
-                    if (commandName.startsWith(partial)
-                            && sender.hasPermission(command.getPermission())) {
+                    if (commandName.startsWith(partial) && sender.hasPermission(command.getPermission())) {
                         completions.add(commandName);
                     }
                 }

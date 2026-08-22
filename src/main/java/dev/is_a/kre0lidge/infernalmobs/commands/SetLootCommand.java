@@ -1,15 +1,16 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 
 public class SetLootCommand extends BaseCommand {
 
@@ -45,9 +46,7 @@ public class SetLootCommand extends BaseCommand {
             plugin.getLootFile().set(lootPath + ".b64", base64);
 
             plugin.getLootFile().save(plugin.getLootYML());
-            sender.sendMessage(
-                    localeManager.getMessage(
-                            "commands.setloot.success", String.valueOf(nextIndex)));
+            sender.sendMessage(localeManager.getMessage("commands.setloot.success", String.valueOf(nextIndex)));
         } catch (IOException e) {
             sender.sendMessage(localeManager.getMessage("commands.setloot.error", e.getMessage()));
             e.printStackTrace();

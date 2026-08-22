@@ -1,11 +1,13 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import net.md_5.bungee.api.ChatColor;
+
 import java.io.File;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.text.MessageFormat;
 import java.util.logging.Level;
-import net.md_5.bungee.api.ChatColor;
+
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.Plugin;
@@ -43,8 +45,7 @@ public class LocaleManager {
                     try {
                         plugin.saveResource("lang/" + fileName, false);
                     } catch (Exception e2) {
-                        plugin.getLogger()
-                                .log(Level.SEVERE, "Could not save default language file!");
+                        plugin.getLogger().log(Level.SEVERE, "Could not save default language file!");
                         throw e2;
                     }
                 }
@@ -56,8 +57,7 @@ public class LocaleManager {
 
         InputStream defConfigStream = plugin.getResource("lang/" + fileName);
         if (defConfigStream != null) {
-            YamlConfiguration defConfig =
-                    YamlConfiguration.loadConfiguration(new InputStreamReader(defConfigStream));
+            YamlConfiguration defConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(defConfigStream));
             newLangConfig.setDefaults(defConfig);
         }
 

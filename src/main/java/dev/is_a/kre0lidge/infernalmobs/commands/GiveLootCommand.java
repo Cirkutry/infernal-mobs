@@ -1,13 +1,14 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 
 public class GiveLootCommand extends BaseCommand {
 
@@ -32,17 +33,11 @@ public class GiveLootCommand extends BaseCommand {
                 ItemStack i = plugin.getLoot(p, index);
                 if (i != null) {
                     p.getInventory().addItem(i);
-                    sender.sendMessage(
-                            localeManager.getMessage(
-                                    "commands.giveloot.success-player",
-                                    p.getName(),
-                                    String.valueOf(index)));
+                    sender.sendMessage(localeManager.getMessage(
+                            "commands.giveloot.success-player", p.getName(), String.valueOf(index)));
                 } else {
-                    sender.sendMessage(
-                            localeManager.getMessage(
-                                    "commands.giveloot.success-commands-player",
-                                    String.valueOf(index),
-                                    p.getName()));
+                    sender.sendMessage(localeManager.getMessage(
+                            "commands.giveloot.success-commands-player", String.valueOf(index), p.getName()));
                 }
                 return true;
             } else {

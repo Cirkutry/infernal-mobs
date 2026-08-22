@@ -1,16 +1,17 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+
 import java.util.List;
 import java.util.Map;
+
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
 
 public class ConsumeEffectHandler {
 
@@ -22,8 +23,7 @@ public class ConsumeEffectHandler {
     }
 
     public void applyConsumeEffects(LivingEntity entity, int effectID) {
-        ConfigurationSection effectSection =
-                plugin.getLootFile().getConfigurationSection("consumeEffects." + effectID);
+        ConfigurationSection effectSection = plugin.getLootFile().getConfigurationSection("consumeEffects." + effectID);
         if (effectSection == null) {
             plugin.getLogger().warning("No consume effect found with ID: " + effectID);
             return;
@@ -46,10 +46,9 @@ public class ConsumeEffectHandler {
             if (potionTypeName.equalsIgnoreCase("fertility") && entity instanceof Player) {
                 Player player = (Player) entity;
                 plugin.fertileList.add(player);
-                int duration =
-                        potionConfig.containsKey("duration")
-                                ? Integer.parseInt(String.valueOf(potionConfig.get("duration")))
-                                : 5;
+                int duration = potionConfig.containsKey("duration")
+                        ? Integer.parseInt(String.valueOf(potionConfig.get("duration")))
+                        : 5;
                 Bukkit.getServer()
                         .getScheduler()
                         .scheduleSyncDelayedTask(
@@ -61,31 +60,25 @@ public class ConsumeEffectHandler {
                 continue;
             }
 
-            int duration =
-                    potionConfig.containsKey("duration")
-                            ? Integer.parseInt(String.valueOf(potionConfig.get("duration")))
-                            : 5;
-            int amplifier =
-                    potionConfig.containsKey("amplifier")
-                            ? Integer.parseInt(String.valueOf(potionConfig.get("amplifier")))
-                            : 0;
+            int duration = potionConfig.containsKey("duration")
+                    ? Integer.parseInt(String.valueOf(potionConfig.get("duration")))
+                    : 5;
+            int amplifier = potionConfig.containsKey("amplifier")
+                    ? Integer.parseInt(String.valueOf(potionConfig.get("amplifier")))
+                    : 0;
 
-            boolean ambient =
-                    potionConfig.containsKey("ambient")
-                            ? Boolean.parseBoolean(String.valueOf(potionConfig.get("ambient")))
-                            : false;
-            boolean particles =
-                    potionConfig.containsKey("particles")
-                            ? Boolean.parseBoolean(String.valueOf(potionConfig.get("particles")))
-                            : true;
-            boolean icon =
-                    potionConfig.containsKey("icon")
-                            ? Boolean.parseBoolean(String.valueOf(potionConfig.get("icon")))
-                            : true;
+            boolean ambient = potionConfig.containsKey("ambient")
+                    ? Boolean.parseBoolean(String.valueOf(potionConfig.get("ambient")))
+                    : false;
+            boolean particles = potionConfig.containsKey("particles")
+                    ? Boolean.parseBoolean(String.valueOf(potionConfig.get("particles")))
+                    : true;
+            boolean icon = potionConfig.containsKey("icon")
+                    ? Boolean.parseBoolean(String.valueOf(potionConfig.get("icon")))
+                    : true;
 
             entity.addPotionEffect(
-                    new PotionEffect(
-                            potionEffectType, duration * 20, amplifier, ambient, particles, icon));
+                    new PotionEffect(potionEffectType, duration * 20, amplifier, ambient, particles, icon));
         }
 
         if (entity instanceof Player) {

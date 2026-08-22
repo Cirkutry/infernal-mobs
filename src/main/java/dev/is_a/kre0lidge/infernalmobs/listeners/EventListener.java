@@ -1,5 +1,10 @@
 package dev.is_a.kre0lidge.infernalmobs.listeners;
 
+import dev.is_a.kre0lidge.infernalmobs.GUI;
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.commands.InfoCommand;
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -7,6 +12,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.logging.Level;
+
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -50,11 +56,6 @@ import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
 import org.bukkit.inventory.ItemStack;
 
-import dev.is_a.kre0lidge.infernalmobs.GUI;
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.commands.InfoCommand;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
-
 public class EventListener implements Listener {
     private final InfernalMobs plugin;
     private HashMap<String, Long> spawnerMap = new HashMap<>();
@@ -85,16 +86,12 @@ public class EventListener implements Listener {
             Player p = (Player) e.getBreeder();
             if (plugin.fertileList.contains(p)) {
                 for (int i = 0; i < plugin.rand(1, 4); i++) {
-                    LivingEntity babe =
-                            (LivingEntity)
-                                    e.getEntity()
-                                            .getLocation()
-                                            .getWorld()
-                                            .spawnEntity(
-                                                    e.getEntity().getLocation(), e.getEntityType());
+                    LivingEntity babe = (LivingEntity) e.getEntity()
+                            .getLocation()
+                            .getWorld()
+                            .spawnEntity(e.getEntity().getLocation(), e.getEntityType());
                     if (babe instanceof Ageable) ((Ageable) babe).setBaby();
-                    if (e.getEntity() instanceof Sheep)
-                        ((Sheep) babe).setColor(((Sheep) e.getEntity()).getColor());
+                    if (e.getEntity() instanceof Sheep) ((Sheep) babe).setColor(((Sheep) e.getEntity()).getColor());
                 }
             }
         }
@@ -106,8 +103,7 @@ public class EventListener implements Listener {
         ItemStack check = e.getItem();
 
         if (plugin.lootFile.contains("consumeEffects")) {
-            ConfigurationSection section =
-                    plugin.lootFile.getConfigurationSection("consumeEffects");
+            ConfigurationSection section = plugin.lootFile.getConfigurationSection("consumeEffects");
             if (section != null) {
                 for (String id : section.getKeys(false)) {
                     List<Integer> items = section.getIntegerList(id + ".items");
@@ -150,16 +146,12 @@ public class EventListener implements Listener {
             } catch (Exception ignored) {
             }
             p.sendMessage(LootUtils.hex("&eName: &f" + name));
-            p.sendMessage(
-                    LootUtils.hex(
-                            "&eSaved: &f"
-                                    + plugin.saveFile.getString(ent.getUniqueId().toString())));
-            p.sendMessage(
-                    LootUtils.hex(
-                            "&eHealth: &f"
-                                    + ((LivingEntity) ent)
-                                            .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
-                                            .getValue()));
+            p.sendMessage(LootUtils.hex(
+                    "&eSaved: &f" + plugin.saveFile.getString(ent.getUniqueId().toString())));
+            p.sendMessage(LootUtils.hex("&eHealth: &f"
+                    + ((LivingEntity) ent)
+                            .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
+                            .getValue()));
             p.sendMessage(LootUtils.hex("&eInfernal Index: &f" + infernalIndex));
         }
     }
@@ -254,8 +246,7 @@ public class EventListener implements Listener {
                         mob = victim;
                         Player player = (Player) snowBall.getShooter();
                         plugin.doEffect(player, mob, false);
-                    } else if (!(snowBall.getShooter() instanceof Player)
-                            && (victim instanceof Player)) {
+                    } else if (!(snowBall.getShooter() instanceof Player) && (victim instanceof Player)) {
                         if (snowBall.getShooter() instanceof Entity) {
                             mob = (Entity) snowBall.getShooter();
                             Player player = (Player) victim;
@@ -294,8 +285,7 @@ public class EventListener implements Listener {
             if (event.getEntity().getType().equals(EntityType.ENDER_DRAGON))
                 plugin.getLogger().log(Level.INFO, "Detected Entity Spawn: Ender Dragon");
             if (event.getSpawnReason().equals(CreatureSpawnEvent.SpawnReason.SPAWNER)) {
-                Block spawner =
-                        plugin.blockNear(event.getEntity().getLocation(), Material.SPAWNER, 10);
+                Block spawner = plugin.blockNear(event.getEntity().getLocation(), Material.SPAWNER, 10);
                 if (spawner != null) {
                     String name = plugin.getLocationName(spawner.getLocation());
                     if (plugin.saveFile.getString("infernalSpawners." + name) != null) {
@@ -317,8 +307,7 @@ public class EventListener implements Listener {
                     }
                 }
             }
-            if ((event.getEntity().hasMetadata("NPC"))
-                    || (event.getEntity().hasMetadata("shopkeeper"))) {
+            if ((event.getEntity().hasMetadata("NPC")) || (event.getEntity().hasMetadata("shopkeeper"))) {
                 return;
             }
             String entName = event.getEntity().getType().name();
@@ -343,8 +332,7 @@ public class EventListener implements Listener {
                 plugin.saveFile.set("infernalSpawners." + name, null);
                 plugin.saveFile.save(plugin.saveYML);
                 if (e.getPlayer().isOp()) {
-                    e.getPlayer()
-                            .sendMessage(LootUtils.hex("&cYou broke an infernal mob spawner!"));
+                    e.getPlayer().sendMessage(LootUtils.hex("&cYou broke an infernal mob spawner!"));
                 }
             }
         }
@@ -364,13 +352,9 @@ public class EventListener implements Listener {
                 }
 
                 if (aList.contains("explode")) {
-                    TNTPrimed tnt =
-                            (TNTPrimed)
-                                    event.getEntity()
-                                            .getWorld()
-                                            .spawnEntity(
-                                                    event.getEntity().getLocation(),
-                                                    EntityType.TNT);
+                    TNTPrimed tnt = (TNTPrimed) event.getEntity()
+                            .getWorld()
+                            .spawnEntity(event.getEntity().getLocation(), EntityType.TNT);
                     tnt.setFuseTicks(1);
                 }
                 boolean isGhost = false;
@@ -401,8 +385,7 @@ public class EventListener implements Listener {
                         && (!isGhost)) {
                     Player player = event.getEntity().getKiller();
                     if (plugin.getConfig().getList("deathMessages") != null) {
-                        List<String> deathMessagesList =
-                                plugin.getConfig().getStringList("deathMessages");
+                        List<String> deathMessagesList = plugin.getConfig().getStringList("deathMessages");
                         Random randomGenerator = new Random();
                         int index = randomGenerator.nextInt(deathMessagesList.size());
                         String deathMessage = deathMessagesList.get(index);
@@ -429,19 +412,17 @@ public class EventListener implements Listener {
                                             .getItemMeta()
                                             .getDisplayName()
                                     != null) {
-                                weaponName =
-                                        player.getInventory()
-                                                .getItemInMainHand()
-                                                .getItemMeta()
-                                                .getDisplayName();
+                                weaponName = player.getInventory()
+                                        .getItemInMainHand()
+                                        .getItemMeta()
+                                        .getDisplayName();
                             } else {
-                                weaponName =
-                                        player.getInventory()
-                                                .getItemInMainHand()
-                                                .getType()
-                                                .name()
-                                                .replace("_", " ")
-                                                .toLowerCase();
+                                weaponName = player.getInventory()
+                                        .getItemInMainHand()
+                                        .getType()
+                                        .name()
+                                        .replace("_", " ")
+                                        .toLowerCase();
                             }
                         }
 
@@ -471,16 +452,14 @@ public class EventListener implements Listener {
                             && (plugin.getConfig().getBoolean("noCreativeDrops"))) {
                         return;
                     }
-                    ItemStack drop =
-                            plugin.getRandomLoot(
-                                    player, event.getEntity().getType().getName(), aList.size());
+                    ItemStack drop = plugin.getRandomLoot(
+                            player, event.getEntity().getType().getName(), aList.size());
                     if (drop != null) {
                         int min = 1;
                         int max = plugin.getConfig().getInt("dropChance");
                         int randomNum = new Random().nextInt(max - min + 1) + min;
                         if ((dropSpot != null) && (randomNum == 1)) {
-                            Item droppedItem =
-                                    event.getEntity().getWorld().dropItemNaturally(dropSpot, drop);
+                            Item droppedItem = event.getEntity().getWorld().dropItemNaturally(dropSpot, drop);
                             plugin.keepAlive(droppedItem);
                         }
                         int xpm = plugin.getConfig().getInt("xpMultiplier");
@@ -503,24 +482,18 @@ public class EventListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onPlayerDropItem(PlayerDropItemEvent event) {
         Player player = event.getPlayer();
-        Bukkit.getScheduler()
-                .runTask(
-                        plugin,
-                        () -> {
-                            plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
-                        });
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
+        });
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onEntityPickupItem(EntityPickupItemEvent event) {
         if (event.getEntity() instanceof Player) {
             Player player = (Player) event.getEntity();
-            Bukkit.getScheduler()
-                    .runTask(
-                            plugin,
-                            () -> {
-                                plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
-                            });
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
+            });
         }
     }
 
@@ -530,13 +503,9 @@ public class EventListener implements Listener {
             Player player = (Player) event.getWhoClicked();
             if (event.getInventory().getType() == InventoryType.PLAYER
                     || event.getInventory().getType() == InventoryType.CRAFTING) {
-                Bukkit.getScheduler()
-                        .runTask(
-                                plugin,
-                                () -> {
-                                    plugin.getPotionEffectHandler()
-                                            .checkPlayerPotionEffects(player);
-                                });
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
+                });
             }
         }
     }
@@ -544,12 +513,9 @@ public class EventListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onPlayerItemHeld(PlayerItemHeldEvent event) {
         Player player = event.getPlayer();
-        Bukkit.getScheduler()
-                .runTask(
-                        plugin,
-                        () -> {
-                            plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
-                        });
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            plugin.getPotionEffectHandler().checkPlayerPotionEffects(player);
+        });
     }
 
     @EventHandler(priority = EventPriority.HIGH)

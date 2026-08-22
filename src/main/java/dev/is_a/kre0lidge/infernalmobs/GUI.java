@@ -1,5 +1,8 @@
 package dev.is_a.kre0lidge.infernalmobs;
 
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.utils.MobUtils;
+
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -7,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
+
 import org.bukkit.Bukkit;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -23,9 +27,6 @@ import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.ScoreboardManager;
-
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
-import dev.is_a.kre0lidge.infernalmobs.utils.MobUtils;
 
 public class GUI implements Listener {
     private static InfernalMobs plugin;
@@ -68,15 +69,12 @@ public class GUI implements Listener {
     private static void showBossBar(Player p, Entity e) {
         List<String> oldMobAbilityList = plugin.findMobAbilities(e.getUniqueId());
 
-        String title =
-                plugin.getConfig()
-                        .getString("bossBarsName", "&fLevel <mobLevel> &fInfernal <mobName>");
+        String title = plugin.getConfig().getString("bossBarsName", "&fLevel <mobLevel> &fInfernal <mobName>");
 
         // Properly format mob name
-        String mobName =
-                Arrays.stream(e.getType().name().split("_"))
-                        .map(s -> s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase())
-                        .collect(Collectors.joining(" "));
+        String mobName = Arrays.stream(e.getType().name().split("_"))
+                .map(s -> s.substring(0, 1).toUpperCase() + s.substring(1).toLowerCase())
+                .collect(Collectors.joining(" "));
 
         // Prefix handling
         String prefix = plugin.getConfig().getString("namePrefix", "&fInfernal");
@@ -116,18 +114,12 @@ public class GUI implements Listener {
             BarStyle bs = BarStyle.SOLID;
 
             try {
-                bc =
-                        BarColor.valueOf(
-                                plugin.getConfig()
-                                        .getString("bossBarSettings.defaultColor", "WHITE"));
+                bc = BarColor.valueOf(plugin.getConfig().getString("bossBarSettings.defaultColor", "WHITE"));
             } catch (IllegalArgumentException ignored) {
             }
 
             try {
-                bs =
-                        BarStyle.valueOf(
-                                plugin.getConfig()
-                                        .getString("bossBarSettings.defaultStyle", "SOLID"));
+                bs = BarStyle.valueOf(plugin.getConfig().getString("bossBarSettings.defaultStyle", "SOLID"));
             } catch (IllegalArgumentException ignored) {
             }
 
@@ -223,7 +215,8 @@ public class GUI implements Listener {
                 o = board.getObjective(DisplaySlot.SIDEBAR);
             }
 
-            String title = plugin.getConfig().getString("scoreboardTitle", e.getType().getName());
+            String title =
+                    plugin.getConfig().getString("scoreboardTitle", e.getType().getName());
             title = processMobPlaceholders(title, e, abilityList);
             o.setDisplayName(title);
 
@@ -241,17 +234,17 @@ public class GUI implements Listener {
             } else {
                 for (String ability : abilityList) {
                     o.getScore(LootUtils.hex("&r" + ability)).setScore(score);
-                    score = score + 1;
+                    score += 1;
                 }
                 o.getScore(LootUtils.hex("&e&lAbilities:")).setScore(score);
                 if (plugin.getConfig().getBoolean("showHealthOnScoreBoard")) {
-                    score = score + 1;
+                    score += 1;
                     float health = (float) ((Damageable) e).getHealth();
                     float maxHealth = (float) ((Damageable) e).getMaxHealth();
                     double roundOff = Math.round(health * 100.0) / 100.0;
 
                     o.getScore(roundOff + "/" + maxHealth).setScore(score);
-                    score = score + 1;
+                    score += 1;
 
                     o.getScore(LootUtils.hex("&e&lHealth:")).setScore(score);
                 }
@@ -269,8 +262,7 @@ public class GUI implements Listener {
         }
     }
 
-    private static String processMobPlaceholders(
-            String text, Entity entity, List<String> abilityList) {
+    private static String processMobPlaceholders(String text, Entity entity, List<String> abilityList) {
         if (text == null) return "";
 
         String mobName = entity.getType().getName().replace("_", " ");
@@ -285,9 +277,7 @@ public class GUI implements Listener {
         float maxHealth = (float) ((Damageable) entity).getMaxHealth();
         double roundHealth = Math.round(health * 100.0) / 100.0;
 
-        text =
-                text.replace(
-                        "<mobName>", mobName.substring(0, 1).toUpperCase() + mobName.substring(1));
+        text = text.replace("<mobName>", mobName.substring(0, 1).toUpperCase() + mobName.substring(1));
         text = text.replace("<mobLevel>", String.valueOf(abilityList.size()));
         text = text.replace("<abilities>", abilities);
         text = text.replace("<prefix>", prefix);
@@ -318,10 +308,7 @@ public class GUI implements Listener {
             title = plugin.getConfig().getString("nameTagsName", "&fInfernal <mobName>");
             String mobName = entity.getType().getName().replace("_", " ");
 
-            title =
-                    title.replace(
-                            "<mobName>",
-                            mobName.substring(0, 1).toUpperCase() + mobName.substring(1));
+            title = title.replace("<mobName>", mobName.substring(0, 1).toUpperCase() + mobName.substring(1));
             title = title.replace("<mobLevel>", "" + oldMobAbilityList.size());
             String abilities;
             int count = 4;
@@ -329,17 +316,12 @@ public class GUI implements Listener {
                 abilities = plugin.generateString(count, oldMobAbilityList);
                 count--;
             } while ((title.length() + abilities.length() + mobName.length()) > 64);
-            title =
-                    title.replace(
-                            "<abilities>",
-                            abilities.substring(0, 1).toUpperCase() + abilities.substring(1));
+            title = title.replace("<abilities>", abilities.substring(0, 1).toUpperCase() + abilities.substring(1));
             String prefix = plugin.getConfig().getString("namePrefix");
             if (plugin.getConfig().contains("levelPrefixes." + oldMobAbilityList.size()))
                 prefix = plugin.getConfig().getString("levelPrefixes." + oldMobAbilityList.size());
             prefix = LootUtils.hex(prefix);
-            title =
-                    title.replace(
-                            "<prefix>", prefix.substring(0, 1).toUpperCase() + prefix.substring(1));
+            title = title.replace("<prefix>", prefix.substring(0, 1).toUpperCase() + prefix.substring(1));
             title = LootUtils.hex(title);
         } catch (Exception x) {
             plugin.getLogger().log(Level.SEVERE, x.getMessage());

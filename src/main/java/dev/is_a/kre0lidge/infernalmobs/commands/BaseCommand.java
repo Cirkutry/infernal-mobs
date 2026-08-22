@@ -1,10 +1,11 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.util.ArrayList;
 import java.util.List;
-import org.bukkit.command.CommandSender;
 
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import org.bukkit.command.CommandSender;
 
 public abstract class BaseCommand {
     protected final InfernalMobs plugin;

@@ -1,11 +1,17 @@
 package dev.is_a.kre0lidge.infernalmobs.infernal;
 
+import dev.is_a.kre0lidge.infernalmobs.ArrowHomingTask;
+import dev.is_a.kre0lidge.infernalmobs.GUI;
+import dev.is_a.kre0lidge.infernalmobs.InfernalMob;
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 import java.util.logging.Level;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
@@ -44,11 +50,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
-import dev.is_a.kre0lidge.infernalmobs.ArrowHomingTask;
-import dev.is_a.kre0lidge.infernalmobs.GUI;
-import dev.is_a.kre0lidge.infernalmobs.InfernalMob;
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-
 public class MagicManager {
     private final InfernalMobs plugin;
 
@@ -58,8 +59,7 @@ public class MagicManager {
 
     public void levitate(final Entity e, final int time) {
         if ((e instanceof LivingEntity)) {
-            ((LivingEntity) e)
-                    .addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, time * 20, 0));
+            ((LivingEntity) e).addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, time * 20, 0));
         }
     }
 
@@ -76,21 +76,16 @@ public class MagicManager {
                     case "tosser":
                         if ((!(vic instanceof Player))
                                 || ((!((Player) vic).isSneaking())
-                                        && (!((Player) vic)
-                                                .getGameMode()
-                                                .equals(GameMode.CREATIVE)))) {
-                            vic.setVelocity(
-                                    atc.getLocation()
-                                            .toVector()
-                                            .subtract(vic.getLocation().toVector()));
+                                        && (!((Player) vic).getGameMode().equals(GameMode.CREATIVE)))) {
+                            vic.setVelocity(atc.getLocation()
+                                    .toVector()
+                                    .subtract(vic.getLocation().toVector()));
                         }
                         break;
                     case "gravity":
                         if ((!(vic instanceof Player))
                                 || ((!((Player) vic).isSneaking())
-                                        && (!((Player) vic)
-                                                .getGameMode()
-                                                .equals(GameMode.CREATIVE)))) {
+                                        && (!((Player) vic).getGameMode().equals(GameMode.CREATIVE)))) {
                             Location feetBlock = vic.getLocation();
                             feetBlock.setY(feetBlock.getY() - 2.0D);
                             Block block = feetBlock.getWorld().getBlockAt(feetBlock);
@@ -114,8 +109,7 @@ public class MagicManager {
                             Fireball fb = null;
                             if (ability.equals("ghastly")) {
                                 fb = ((LivingEntity) atc).launchProjectile(Fireball.class);
-                                vic.getWorld()
-                                        .playSound(vic.getLocation(), Sound.AMBIENT_CAVE, 5, 1);
+                                vic.getWorld().playSound(vic.getLocation(), Sound.AMBIENT_CAVE, 5, 1);
                             } else {
                                 fb = ((LivingEntity) atc).launchProjectile(WitherSkull.class);
                             }
@@ -126,10 +120,8 @@ public class MagicManager {
             }
             if (ability.equals("ender")) {
                 atc.teleport(vic.getLocation());
-            } else if ((ability.equals("poisonous"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) vic)
-                        .addPotionEffect(new PotionEffect(PotionEffectType.POISON, 200, 1));
+            } else if ((ability.equals("poisonous")) && (isLegitVictim(atc, playerIsVictim, ability))) {
+                ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.POISON, 200, 1));
             } else if ((ability.equals("morph")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 try {
                     Entity newEnt;
@@ -163,31 +155,14 @@ public class MagicManager {
                         }
                     }
                     if (newEnt == null) {
-                        plugin.getLogger()
-                                .log(
-                                        Level.WARNING,
-                                        "Infernal Mobs can't find mob type: " + mobName + "!");
+                        plugin.getLogger().log(Level.WARNING, "Infernal Mobs can't find mob type: " + mobName + "!");
                         return;
                     }
                     InfernalMob newMob;
                     if (aList.contains("1up")) {
-                        newMob =
-                                new InfernalMob(
-                                        newEnt,
-                                        newEnt.getUniqueId(),
-                                        true,
-                                        aList,
-                                        2,
-                                        plugin.getEffect());
+                        newMob = new InfernalMob(newEnt, newEnt.getUniqueId(), true, aList, 2, plugin.getEffect());
                     } else {
-                        newMob =
-                                new InfernalMob(
-                                        newEnt,
-                                        newEnt.getUniqueId(),
-                                        true,
-                                        aList,
-                                        1,
-                                        plugin.getEffect());
+                        newMob = new InfernalMob(newEnt, newEnt.getUniqueId(), true, aList, 1, plugin.getEffect());
                     }
                     if (aList.contains("flying")) {
                         plugin.makeFly(newEnt);
@@ -217,18 +192,12 @@ public class MagicManager {
                     amount = 5;
                 }
                 vic.setFireTicks(amount * 20);
-            } else if ((ability.equals("blinding"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) vic)
-                        .addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 60, 1));
-            } else if ((ability.equals("confusing"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) vic)
-                        .addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 80, 2));
-            } else if ((ability.equals("withering"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) vic)
-                        .addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 180, 1));
+            } else if ((ability.equals("blinding")) && (isLegitVictim(atc, playerIsVictim, ability))) {
+                ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 60, 1));
+            } else if ((ability.equals("confusing")) && (isLegitVictim(atc, playerIsVictim, ability))) {
+                ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 80, 2));
+            } else if ((ability.equals("withering")) && (isLegitVictim(atc, playerIsVictim, ability))) {
+                ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 180, 1));
             } else if ((ability.equals("thief")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 if ((vic instanceof Player)) {
                     if ((!((Player) vic)
@@ -249,30 +218,21 @@ public class MagicManager {
                     vic.getWorld().dropItemNaturally(atc.getLocation(), eq.getItemInMainHand());
                     eq.setItemInMainHand(null);
                 }
-            } else if ((ability.equals("quicksand"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
+            } else if ((ability.equals("quicksand")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 ((LivingEntity) vic)
-                        .addPotionEffect(
-                                new PotionEffect(
-                                        org.bukkit.potion.PotionEffectType.SLOWNESS, 180, 1));
-            } else if ((ability.equals("bullwark"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.SLOWNESS, 180, 1));
+            } else if ((ability.equals("bullwark")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 ((LivingEntity) atc)
-                        .addPotionEffect(
-                                new PotionEffect(
-                                        org.bukkit.potion.PotionEffectType.RESISTANCE, 500, 2));
+                        .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.RESISTANCE, 500, 2));
             } else if ((ability.equals("rust")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 ItemStack damItem = ((Player) vic).getInventory().getItemInMainHand();
                 if (((randomNum <= 3) || (randomNum == 1)) && (damItem.getMaxStackSize() == 1)) {
                     int cDur = ((Damageable) damItem.getItemMeta()).getDamage();
                     ((Damageable) damItem.getItemMeta()).setDamage(cDur + 20);
                 }
-            } else if ((ability.equals("sapper"))
-                    && (isLegitVictim(atc, playerIsVictim, ability))) {
+            } else if ((ability.equals("sapper")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 ((LivingEntity) vic)
-                        .addPotionEffect(
-                                new PotionEffect(org.bukkit.potion.PotionEffectType.HUNGER, 500, 1),
-                                true);
+                        .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.HUNGER, 500, 1), true);
             } else if ((!ability.equals("1up")) || (!isLegitVictim(atc, playerIsVictim, ability))) {
                 Location needAir2;
                 if ((ability.equals("ender")) && (isLegitVictim(atc, playerIsVictim, ability))) {
@@ -295,39 +255,24 @@ public class MagicManager {
                         needAir2.setY(needAir2.getY() + 1.0D);
                         targetLocation.setY(targetLocation.getY() + 2.0D);
                         if (((targetLocation.getBlock().getType().equals(Material.AIR))
-                                        || (targetLocation
-                                                .getBlock()
-                                                .getType()
-                                                .equals(Material.TORCH)))
+                                        || (targetLocation.getBlock().getType().equals(Material.TORCH)))
                                 && ((needAir2.getBlock().getType().equals(Material.AIR))
                                         || (needAir2.getBlock().getType().equals(Material.TORCH)))
                                 && ((targetLocation.getBlock().getType().equals(Material.AIR))
-                                        || (targetLocation
-                                                .getBlock()
-                                                .getType()
-                                                .equals(Material.TORCH)))) {
+                                        || (targetLocation.getBlock().getType().equals(Material.TORCH)))) {
                             atc.teleport(targetLocation);
                         }
                     }
-                } else if ((ability.equals("lifesteal"))
-                        && (isLegitVictim(atc, playerIsVictim, ability))) {
+                } else if ((ability.equals("lifesteal")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                     ((LivingEntity) atc)
-                            .addPotionEffect(
-                                    new PotionEffect(
-                                            org.bukkit.potion.PotionEffectType.REGENERATION,
-                                            20,
-                                            1));
-                } else if ((!ability.equals("cloaked"))
-                        || (!isLegitVictim(atc, playerIsVictim, ability))) {
-                    if ((ability.equals("storm"))
-                            && (isLegitVictim(atc, playerIsVictim, ability))) {
+                            .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.REGENERATION, 20, 1));
+                } else if ((!ability.equals("cloaked")) || (!isLegitVictim(atc, playerIsVictim, ability))) {
+                    if ((ability.equals("storm")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                         if (((randomNum <= 2) || (randomNum == 1)) && (!atc.isDead())) {
                             vic.getWorld().strikeLightning(vic.getLocation());
                         }
-                    } else if ((!ability.equals("sprint"))
-                            || (!isLegitVictim(atc, playerIsVictim, ability))) {
-                        if ((ability.equals("webber"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                    } else if ((!ability.equals("sprint")) || (!isLegitVictim(atc, playerIsVictim, ability))) {
+                        if ((ability.equals("webber")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             if ((randomNum >= 8) || (randomNum == 1)) {
                                 Location feet = vic.getLocation();
                                 feet.getBlock().setType(Material.COBWEB);
@@ -336,8 +281,7 @@ public class MagicManager {
                                 int rNum = new Random().nextInt(max - min) + min;
                                 if ((rNum == 5)
                                         && ((atc.getType().equals(EntityType.SPIDER))
-                                                || (atc.getType()
-                                                        .equals(EntityType.CAVE_SPIDER)))) {
+                                                || (atc.getType().equals(EntityType.CAVE_SPIDER)))) {
                                     Location l = atc.getLocation();
                                     Block b = l.getBlock();
                                     List<Block> blocks = getSphere(b);
@@ -349,8 +293,7 @@ public class MagicManager {
                                     }
                                 }
                             }
-                        } else if ((ability.equals("vengeance"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        } else if ((ability.equals("vengeance")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             if ((randomNum >= 5) || (randomNum == 1)) {
                                 int amount;
                                 if (plugin.getConfig().getString("vengeanceDamage") != null) {
@@ -362,19 +305,12 @@ public class MagicManager {
                                     ((LivingEntity) vic).damage((int) Math.round(2.0D * amount));
                                 }
                             }
-                        } else if ((ability.equals("weakness"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        } else if ((ability.equals("weakness")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             ((LivingEntity) vic)
                                     .addPotionEffect(
-                                            new PotionEffect(
-                                                    org.bukkit.potion.PotionEffectType.WEAKNESS,
-                                                    500,
-                                                    1));
-                            ((LivingEntity) vic)
-                                    .addPotionEffect(
-                                            new PotionEffect(PotionEffectType.WEAKNESS, 500, 1));
-                        } else if ((ability.equals("berserk"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                                            new PotionEffect(org.bukkit.potion.PotionEffectType.WEAKNESS, 500, 1));
+                            ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 500, 1));
+                        } else if ((ability.equals("berserk")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             if ((randomNum >= 5) && (!atc.isDead())) {
                                 double health = ((org.bukkit.entity.Damageable) atc).getHealth();
                                 ((org.bukkit.entity.Damageable) atc).setHealth(health - 1.0D);
@@ -388,41 +324,31 @@ public class MagicManager {
                                     ((LivingEntity) vic).damage((int) Math.round(2.0D * amount));
                                 }
                             }
-                        } else if ((ability.equals("potions"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        } else if ((ability.equals("potions")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             ItemStack iStack = new ItemStack(Material.POTION);
                             PotionMeta potion = (PotionMeta) iStack.getItemMeta();
                             switch (randomNum) {
                                 case 5:
                                     potion.addCustomEffect(
-                                            new PotionEffect(PotionEffectType.INSTANT_DAMAGE, 1, 2),
-                                            true);
+                                            new PotionEffect(PotionEffectType.INSTANT_DAMAGE, 1, 2), true);
                                 case 6:
                                     potion.addCustomEffect(
-                                            new PotionEffect(PotionEffectType.INSTANT_DAMAGE, 1, 1),
-                                            true);
+                                            new PotionEffect(PotionEffectType.INSTANT_DAMAGE, 1, 1), true);
                                 case 7:
                                     potion.addCustomEffect(
-                                            new PotionEffect(
-                                                    PotionEffectType.WEAKNESS, (20 * 15), 2),
-                                            true);
+                                            new PotionEffect(PotionEffectType.WEAKNESS, (20 * 15), 2), true);
                                 case 8:
                                     potion.addCustomEffect(
-                                            new PotionEffect(PotionEffectType.POISON, (20 * 5), 2),
-                                            true);
+                                            new PotionEffect(PotionEffectType.POISON, (20 * 5), 2), true);
                                 case 9:
                                     potion.addCustomEffect(
-                                            new PotionEffect(
-                                                    PotionEffectType.SLOWNESS, (20 * 10), 2),
-                                            true);
+                                            new PotionEffect(PotionEffectType.SLOWNESS, (20 * 10), 2), true);
                             }
                             iStack.setItemMeta(potion);
                             Location sploc = atc.getLocation();
                             sploc.setY(sploc.getY() + 3.0D);
                             ThrownPotion thrownPotion =
-                                    (ThrownPotion)
-                                            vic.getWorld()
-                                                    .spawnEntity(sploc, EntityType.SPLASH_POTION);
+                                    (ThrownPotion) vic.getWorld().spawnEntity(sploc, EntityType.SPLASH_POTION);
                             thrownPotion.setItem(iStack);
                             Vector direction = atc.getLocation().getDirection();
                             direction.normalize();
@@ -433,8 +359,7 @@ public class MagicManager {
                             dist /= 15.0D;
                             direction.multiply(dist);
                             thrownPotion.setVelocity(direction);
-                        } else if ((ability.equals("mama"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        } else if ((ability.equals("mama")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             if (randomNum == 1) {
                                 int amount;
                                 if (plugin.getConfig().getString("mamaSpawnAmount") != null) {
@@ -444,123 +369,77 @@ public class MagicManager {
                                 }
                                 if (atc.getType().equals(EntityType.MOOSHROOM)) {
                                     for (int i = 0; i < amount; i++) {
-                                        MushroomCow minion =
-                                                (MushroomCow)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.MOOSHROOM);
+                                        MushroomCow minion = (MushroomCow)
+                                                atc.getWorld().spawnEntity(atc.getLocation(), EntityType.MOOSHROOM);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.COW)) {
                                     for (int i = 0; i < amount; i++) {
                                         Cow minion =
-                                                (Cow)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.COW);
+                                                (Cow) atc.getWorld().spawnEntity(atc.getLocation(), EntityType.COW);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.SHEEP)) {
                                     for (int i = 0; i < amount; i++) {
                                         Sheep minion =
-                                                (Sheep)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.SHEEP);
+                                                (Sheep) atc.getWorld().spawnEntity(atc.getLocation(), EntityType.SHEEP);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.PIG)) {
                                     for (int i = 0; i < amount; i++) {
                                         Pig minion =
-                                                (Pig)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.PIG);
+                                                (Pig) atc.getWorld().spawnEntity(atc.getLocation(), EntityType.PIG);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.CHICKEN)) {
                                     for (int i = 0; i < amount; i++) {
-                                        Chicken minion =
-                                                (Chicken)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.CHICKEN);
+                                        Chicken minion = (Chicken)
+                                                atc.getWorld().spawnEntity(atc.getLocation(), EntityType.CHICKEN);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.WOLF)) {
                                     for (int i = 0; i < amount; i++) {
                                         Wolf minion =
-                                                (Wolf)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.WOLF);
+                                                (Wolf) atc.getWorld().spawnEntity(atc.getLocation(), EntityType.WOLF);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.ZOMBIE)) {
                                     for (int i = 0; i < amount; i++) {
-                                        Zombie minion =
-                                                (Zombie)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.ZOMBIE);
+                                        Zombie minion = (Zombie)
+                                                atc.getWorld().spawnEntity(atc.getLocation(), EntityType.ZOMBIE);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.PIGLIN)) {
                                     for (int i = 0; i < amount; i++) {
-                                        PigZombie minion =
-                                                (PigZombie)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.PIGLIN);
+                                        PigZombie minion = (PigZombie)
+                                                atc.getWorld().spawnEntity(atc.getLocation(), EntityType.PIGLIN);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.OCELOT)) {
                                     for (int i = 0; i < amount; i++) {
-                                        Ocelot minion =
-                                                (Ocelot)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.OCELOT);
+                                        Ocelot minion = (Ocelot)
+                                                atc.getWorld().spawnEntity(atc.getLocation(), EntityType.OCELOT);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.HORSE)) {
                                     for (int i = 0; i < amount; i++) {
                                         Horse minion =
-                                                (Horse)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.HORSE);
+                                                (Horse) atc.getWorld().spawnEntity(atc.getLocation(), EntityType.HORSE);
                                         minion.setBaby();
                                     }
                                 } else if (atc.getType().equals(EntityType.VILLAGER)) {
                                     for (int i = 0; i < amount; i++) {
-                                        Villager minion =
-                                                (Villager)
-                                                        atc.getWorld()
-                                                                .spawnEntity(
-                                                                        atc.getLocation(),
-                                                                        EntityType.VILLAGER);
+                                        Villager minion = (Villager)
+                                                atc.getWorld().spawnEntity(atc.getLocation(), EntityType.VILLAGER);
                                         minion.setBaby();
                                     }
                                 } else {
                                     for (int i = 0; i < amount; i++) {
-                                        atc.getWorld()
-                                                .spawnEntity(atc.getLocation(), atc.getType());
+                                        atc.getWorld().spawnEntity(atc.getLocation(), atc.getType());
                                     }
                                 }
                             }
-                        } else if ((ability.equals("archer"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        } else if ((ability.equals("archer")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             if ((randomNum > 7) || (randomNum == 1)) {
                                 ArrayList<Arrow> arrowList = new ArrayList<>();
                                 Location loc1 = vic.getLocation();
@@ -573,30 +452,28 @@ public class MagicManager {
                                 loc2.setY(loc2.getBlockY() + 2);
                                 loc2.setX(loc2.getBlockX() + 0.5D);
                                 loc2.setZ(loc2.getBlockZ() + 0.5D);
-                                Arrow a2 =
-                                        a.getWorld()
-                                                .spawnArrow(
-                                                        loc2,
-                                                        new Vector(
-                                                                loc1.getX() - loc2.getX(),
-                                                                loc1.getY() - loc2.getY(),
-                                                                loc1.getZ() - loc2.getZ()),
-                                                        arrowSpeed,
-                                                        12.0F);
+                                Arrow a2 = a.getWorld()
+                                        .spawnArrow(
+                                                loc2,
+                                                new Vector(
+                                                        loc1.getX() - loc2.getX(),
+                                                        loc1.getY() - loc2.getY(),
+                                                        loc1.getZ() - loc2.getZ()),
+                                                arrowSpeed,
+                                                12.0F);
                                 a2.setShooter((LivingEntity) atc);
                                 loc2.setY(loc2.getBlockY() + 2);
                                 loc2.setX(loc2.getBlockX() - 1);
                                 loc2.setZ(loc2.getBlockZ() - 1);
-                                Arrow a3 =
-                                        a.getWorld()
-                                                .spawnArrow(
-                                                        loc2,
-                                                        new Vector(
-                                                                loc1.getX() - loc2.getX(),
-                                                                loc1.getY() - loc2.getY(),
-                                                                loc1.getZ() - loc2.getZ()),
-                                                        arrowSpeed,
-                                                        12.0F);
+                                Arrow a3 = a.getWorld()
+                                        .spawnArrow(
+                                                loc2,
+                                                new Vector(
+                                                        loc1.getX() - loc2.getX(),
+                                                        loc1.getY() - loc2.getY(),
+                                                        loc1.getZ() - loc2.getZ()),
+                                                arrowSpeed,
+                                                12.0F);
                                 a3.setShooter((LivingEntity) atc);
                                 arrowList.add(a);
                                 arrowList.add(a2);
@@ -604,16 +481,14 @@ public class MagicManager {
                                 for (Arrow ar : arrowList) {
                                     double minAngle = 6.283185307179586D;
                                     Entity minEntity = null;
-                                    for (Entity entity :
-                                            atc.getNearbyEntities(64.0D, 64.0D, 64.0D)) {
+                                    for (Entity entity : atc.getNearbyEntities(64.0D, 64.0D, 64.0D)) {
                                         if ((((LivingEntity) atc).hasLineOfSight(entity))
                                                 && ((entity instanceof LivingEntity))
                                                 && (!entity.isDead())) {
-                                            Vector toTarget =
-                                                    entity.getLocation()
-                                                            .toVector()
-                                                            .clone()
-                                                            .subtract(atc.getLocation().toVector());
+                                            Vector toTarget = entity.getLocation()
+                                                    .toVector()
+                                                    .clone()
+                                                    .subtract(atc.getLocation().toVector());
                                             double angle = ar.getVelocity().angle(toTarget);
                                             if (angle < minAngle) {
                                                 minAngle = angle;
@@ -626,8 +501,7 @@ public class MagicManager {
                                     }
                                 }
                             }
-                        } else if ((ability.equals("firework"))
-                                && (isLegitVictim(atc, playerIsVictim, ability))) {
+                        } else if ((ability.equals("firework")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             int red = plugin.getConfig().getInt("fireworkColour.red");
                             int green = plugin.getConfig().getInt("fireworkColour.green");
                             int blue = plugin.getConfig().getInt("fireworkColour.blue");
@@ -662,61 +536,29 @@ public class MagicManager {
                 if (v2 == 90) {
                     z = 0.0D;
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi + z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi + z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi + z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi + z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi + z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi + z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi + z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi + z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi + z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi + z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi + z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi + z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi - z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi - z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi - z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi + y), (int) (zi - z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi - z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi - z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi - z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi - z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi - z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi - z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi - z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi + x), (int) (yi - y), (int) (zi - z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi - z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi - z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi - z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi + y), (int) (zi - z)));
                 }
-                if (!blocks.contains(
-                        block1.getWorld()
-                                .getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi + z)))) {
-                    blocks.add(
-                            block1.getWorld()
-                                    .getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi + z)));
+                if (!blocks.contains(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi + z)))) {
+                    blocks.add(block1.getWorld().getBlockAt((int) (xi - x), (int) (yi - y), (int) (zi + z)));
                 }
             }
         }
@@ -726,11 +568,10 @@ public class MagicManager {
     private void launchFirework(Location l, Color c, int speed) {
         Firework fw = l.getWorld().spawn(l, Firework.class);
         FireworkMeta meta = fw.getFireworkMeta();
-        meta.addEffect(
-                org.bukkit.FireworkEffect.builder()
-                        .withColor(c)
-                        .with(org.bukkit.FireworkEffect.Type.BALL_LARGE)
-                        .build());
+        meta.addEffect(org.bukkit.FireworkEffect.builder()
+                .withColor(c)
+                .with(org.bukkit.FireworkEffect.Type.BALL_LARGE)
+                .build());
         fw.setFireworkMeta(meta);
         fw.setVelocity(l.getDirection().multiply(speed));
         detonate(fw);

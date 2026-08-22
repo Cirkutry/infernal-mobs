@@ -1,17 +1,18 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import net.md_5.bungee.api.ChatColor;
+
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.logging.Level;
-import net.md_5.bungee.api.ChatColor;
+
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
 
 /**
  * Handles the generation and customization of loot items

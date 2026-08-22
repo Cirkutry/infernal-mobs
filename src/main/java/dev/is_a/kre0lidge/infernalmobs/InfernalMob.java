@@ -2,6 +2,7 @@ package dev.is_a.kre0lidge.infernalmobs;
 
 import java.util.List;
 import java.util.UUID;
+
 import org.bukkit.entity.Entity;
 
 public class InfernalMob {

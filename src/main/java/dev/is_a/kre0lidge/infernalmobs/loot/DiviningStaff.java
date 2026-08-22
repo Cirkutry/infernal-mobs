@@ -1,9 +1,14 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.utils.MobUtils;
+import net.md_5.bungee.api.ChatColor;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import net.md_5.bungee.api.ChatColor;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -17,10 +22,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
-import dev.is_a.kre0lidge.infernalmobs.utils.MobUtils;
 
 public class DiviningStaff {
 
@@ -40,8 +41,7 @@ public class DiviningStaff {
         try {
             material = Material.valueOf(materialStr.toUpperCase());
         } catch (IllegalArgumentException e) {
-            plugin.getLogger()
-                    .warning("Invalid material '" + materialStr + "' in config at " + configPath);
+            plugin.getLogger().warning("Invalid material '" + materialStr + "' in config at " + configPath);
             material = Material.STICK;
         }
 
@@ -82,12 +82,11 @@ public class DiviningStaff {
         ItemStack staff = createRodFromConfig("diviningRod", plugin.getConfig());
 
         if (staff == null) {
-            staff =
-                    getItem(
-                            Material.BLAZE_ROD,
-                            LootUtils.hex("&6&lDivining Rod"),
-                            1,
-                            Arrays.asList("Click to find infernal mobs."));
+            staff = getItem(
+                    Material.BLAZE_ROD,
+                    LootUtils.hex("&6&lDivining Rod"),
+                    1,
+                    Arrays.asList("Click to find infernal mobs."));
         }
 
         if (LootUtils.isEnchantedFromConfig("diviningRod", plugin.getConfig())) {
@@ -119,8 +118,7 @@ public class DiviningStaff {
         sr.shape(shape.toArray(new String[0]));
 
         if (plugin.getConfig().isConfigurationSection("diviningRod.recipe.ingredients")) {
-            var ingredients =
-                    plugin.getConfig().getConfigurationSection("diviningRod.recipe.ingredients");
+            var ingredients = plugin.getConfig().getConfigurationSection("diviningRod.recipe.ingredients");
             if (ingredients != null) {
                 for (String key1 : ingredients.getKeys(false)) {
                     String materialName = ingredients.getString(key1);
@@ -130,10 +128,7 @@ public class DiviningStaff {
                             sr.setIngredient(key1.charAt(0), material);
                         } catch (IllegalArgumentException e) {
                             plugin.getLogger()
-                                    .warning(
-                                            "Invalid material '"
-                                                    + materialName
-                                                    + "' in divining rod recipe");
+                                    .warning("Invalid material '" + materialName + "' in divining rod recipe");
                         }
                     }
                 }
@@ -190,7 +185,8 @@ public class DiviningStaff {
                     Entity source = b;
                     Entity target = p;
 
-                    Vector direction = getVector(target).subtract(getVector(source)).normalize();
+                    Vector direction =
+                            getVector(target).subtract(getVector(source)).normalize();
                     double x = direction.getX();
                     double y = direction.getY();
                     double z = direction.getZ();
@@ -217,12 +213,8 @@ public class DiviningStaff {
                                             double z = Math.cos(pitch);
                                             for (int j = 1; j <= 10; j++) {
                                                 for (int i = 1; i <= 10; i++) {
-                                                    Location loc =
-                                                            new Location(
-                                                                    p.getWorld(),
-                                                                    px + (i * x),
-                                                                    py + (i * z),
-                                                                    pz + (i * y));
+                                                    Location loc = new Location(
+                                                            p.getWorld(), px + (i * x), py + (i * z), pz + (i * y));
                                                     beamParticles(loc);
                                                 }
                                             }
@@ -240,8 +232,7 @@ public class DiviningStaff {
         int amount = 1;
         double r = 0;
         String particle = LootUtils.getParticleFromConfig("diviningRod", plugin.getConfig());
-        plugin.displayParticle(
-                particle, loc.getWorld(), loc.getX(), loc.getY(), loc.getZ(), r, speed, amount);
+        plugin.displayParticle(particle, loc.getWorld(), loc.getX(), loc.getY(), loc.getZ(), r, speed, amount);
     }
 
     private float toDegree(double angle) {

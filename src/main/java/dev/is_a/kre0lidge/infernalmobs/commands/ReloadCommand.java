@@ -1,14 +1,15 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
-import java.io.File;
-import java.util.logging.Level;
-import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.YamlConfiguration;
-
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 import dev.is_a.kre0lidge.infernalmobs.loot.ConsumeEffectHandler;
 import dev.is_a.kre0lidge.infernalmobs.loot.LootManager;
 import dev.is_a.kre0lidge.infernalmobs.loot.PotionEffectHandler;
+
+import java.io.File;
+import java.util.logging.Level;
+
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
 
 public class ReloadCommand extends BaseCommand {
 

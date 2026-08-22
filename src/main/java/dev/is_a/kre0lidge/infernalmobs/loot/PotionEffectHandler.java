@@ -1,9 +1,13 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.LivingEntity;
@@ -12,9 +16,6 @@ import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
 
 public class PotionEffectHandler {
 
@@ -28,8 +29,7 @@ public class PotionEffectHandler {
     }
 
     public void applyPotionEffects(LivingEntity entity, String effectID) {
-        ConfigurationSection effectSection =
-                plugin.getLootFile().getConfigurationSection("potionEffects." + effectID);
+        ConfigurationSection effectSection = plugin.getLootFile().getConfigurationSection("potionEffects." + effectID);
         if (effectSection == null) {
             plugin.getLogger().warning("No potion effect found with ID: " + effectID);
             return;
@@ -63,33 +63,26 @@ public class PotionEffectHandler {
                 }
             }
 
-            int amplifier =
-                    potionConfig.containsKey("amplifier")
-                            ? Integer.parseInt(String.valueOf(potionConfig.get("amplifier")))
-                            : 0;
+            int amplifier = potionConfig.containsKey("amplifier")
+                    ? Integer.parseInt(String.valueOf(potionConfig.get("amplifier")))
+                    : 0;
 
-            boolean ambient =
-                    potionConfig.containsKey("ambient")
-                            ? Boolean.parseBoolean(String.valueOf(potionConfig.get("ambient")))
-                            : false;
-            boolean particles =
-                    potionConfig.containsKey("particles")
-                            ? Boolean.parseBoolean(String.valueOf(potionConfig.get("particles")))
-                            : true;
-            boolean icon =
-                    potionConfig.containsKey("icon")
-                            ? Boolean.parseBoolean(String.valueOf(potionConfig.get("icon")))
-                            : true;
+            boolean ambient = potionConfig.containsKey("ambient")
+                    ? Boolean.parseBoolean(String.valueOf(potionConfig.get("ambient")))
+                    : false;
+            boolean particles = potionConfig.containsKey("particles")
+                    ? Boolean.parseBoolean(String.valueOf(potionConfig.get("particles")))
+                    : true;
+            boolean icon = potionConfig.containsKey("icon")
+                    ? Boolean.parseBoolean(String.valueOf(potionConfig.get("icon")))
+                    : true;
 
-            entity.addPotionEffect(
-                    new PotionEffect(
-                            potionEffectType, duration, amplifier, ambient, particles, icon));
+            entity.addPotionEffect(new PotionEffect(potionEffectType, duration, amplifier, ambient, particles, icon));
         }
     }
 
     public void checkPlayerPotionEffects(Player player) {
-        ConfigurationSection effectsSection =
-                plugin.getLootFile().getConfigurationSection("potionEffects");
+        ConfigurationSection effectsSection = plugin.getLootFile().getConfigurationSection("potionEffects");
         if (effectsSection == null) {
             return;
         }
@@ -124,8 +117,7 @@ public class PotionEffectHandler {
                     if (potionEffects != null && !potionEffects.isEmpty()) {
                         for (Map<?, ?> potionConfig : potionEffects) {
                             String potionTypeName = String.valueOf(potionConfig.get("type"));
-                            PotionEffectType effectType =
-                                    LootUtils.getPotionEffectType(potionTypeName);
+                            PotionEffectType effectType = LootUtils.getPotionEffectType(potionTypeName);
                             if (effectType != null) {
                                 shouldHaveEffect.put(effectType, true);
                             }
@@ -152,8 +144,7 @@ public class PotionEffectHandler {
                     if (potionEffects != null && !potionEffects.isEmpty()) {
                         for (Map<?, ?> potionConfig : potionEffects) {
                             String potionTypeName = String.valueOf(potionConfig.get("type"));
-                            PotionEffectType effectType =
-                                    LootUtils.getPotionEffectType(potionTypeName);
+                            PotionEffectType effectType = LootUtils.getPotionEffectType(potionTypeName);
                             if (effectType != null) {
                                 shouldHaveEffect.put(effectType, true);
                             }
@@ -189,11 +180,7 @@ public class PotionEffectHandler {
     }
 
     private boolean hasRequiredItemInSlots(
-            Player player,
-            ItemStack itemUsed,
-            ItemStack requiredItem,
-            List<String> slotStrings,
-            boolean isCharm) {
+            Player player, ItemStack itemUsed, ItemStack requiredItem, List<String> slotStrings, boolean isCharm) {
         if (slotStrings.isEmpty()) {
             if (isCharm || isItemMatch(itemUsed, requiredItem)) {
                 return true;
@@ -256,10 +243,7 @@ public class PotionEffectHandler {
                 slotNumbers.add(slotNumber);
             } else {
                 plugin.getLogger()
-                        .warning(
-                                "Invalid slot number: "
-                                        + slotStr
-                                        + ". Only numeric slot numbers are allowed.");
+                        .warning("Invalid slot number: " + slotStr + ". Only numeric slot numbers are allowed.");
             }
         } catch (NumberFormatException e) {
             plugin.getLogger().warning("Invalid slot number: " + slotStr);
@@ -291,8 +275,7 @@ public class PotionEffectHandler {
     }
 
     public void applyAttackPotionEffects(Player player, LivingEntity target, ItemStack itemUsed) {
-        ConfigurationSection effectsSection =
-                plugin.getLootFile().getConfigurationSection("potionEffects");
+        ConfigurationSection effectsSection = plugin.getLootFile().getConfigurationSection("potionEffects");
         if (effectsSection == null) {
             return;
         }

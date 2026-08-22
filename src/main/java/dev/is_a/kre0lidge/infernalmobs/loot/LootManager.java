@@ -1,18 +1,19 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import net.md_5.bungee.api.ChatColor;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.logging.Level;
-import net.md_5.bungee.api.ChatColor;
+
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 
 /**
  * Manages loot configuration, selection, and generation for infernal mobs
@@ -41,15 +42,15 @@ public class LootManager {
             for (String i : lootSection.getKeys(false)) {
                 // Check if loot entry has either an item or commands defined
                 boolean hasItem = lootFile.getString("loot." + i + ".item") != null;
-                boolean hasCommands = !lootFile.getStringList("loot." + i + ".commands").isEmpty();
+                boolean hasCommands =
+                        !lootFile.getStringList("loot." + i + ".commands").isEmpty();
 
                 if ((hasItem || hasCommands)
                         && ((lootFile.getList("loot." + i + ".mobs") == null)
                                 || (lootFile.getList("loot." + i + ".mobs", new ArrayList<>())
                                         .contains(mob)))
                         && (lootFile.getString("loot." + i + ".chancePercentage") == null
-                                || plugin.rand(1, 100)
-                                        <= lootFile.getInt("loot." + i + ".chancePercentage"))) {
+                                || plugin.rand(1, 100) <= lootFile.getInt("loot." + i + ".chancePercentage"))) {
                     if (mobPowerLevelFine(Integer.parseInt(i), powers)) {
                         lootList.add(Integer.valueOf(i));
                     }
@@ -78,8 +79,7 @@ public class LootManager {
         try {
             // Execute commands first if they exist
             if (!this.lootFile.getStringList("loot." + loot + ".commands").isEmpty()) {
-                List<String> commandList =
-                        this.lootFile.getStringList("loot." + loot + ".commands");
+                List<String> commandList = this.lootFile.getStringList("loot." + loot + ".commands");
                 for (String command : commandList) {
                     command = ChatColor.translateAlternateColorCodes('&', command);
                     command = replaceCommandVariables(command, player);
@@ -89,9 +89,7 @@ public class LootManager {
 
             i = lootGenerator.getItem(loot);
         } catch (Exception x) {
-            plugin.getServer()
-                    .getLogger()
-                    .log(Level.WARNING, "Error processing loot with ID: " + loot, x);
+            plugin.getServer().getLogger().log(Level.WARNING, "Error processing loot with ID: " + loot, x);
         }
         return i;
     }
@@ -115,8 +113,7 @@ public class LootManager {
         if (lootFile.getString("loot." + lootId + ".powersMax") != null)
             max = lootFile.getInt("loot." + lootId + ".powersMax");
         if (plugin.getConfig().getBoolean("debug"))
-            plugin.getLogger()
-                    .log(Level.INFO, "Loot " + lootId + " min = " + min + " and max = " + max);
+            plugin.getLogger().log(Level.INFO, "Loot " + lootId + " min = " + min + " and max = " + max);
         return (mobPowers >= min) && (mobPowers <= max);
     }
 
@@ -134,15 +131,12 @@ public class LootManager {
         command = command.replace("{player}", player.getName());
 
         command = command.replace("{worldName}", player.getWorld().getName());
-        command =
-                command.replace(
-                        "{playerX}", String.valueOf((int) Math.round(player.getLocation().getX())));
-        command =
-                command.replace(
-                        "{playerY}", String.valueOf((int) Math.round(player.getLocation().getY())));
-        command =
-                command.replace(
-                        "{playerZ}", String.valueOf((int) Math.round(player.getLocation().getZ())));
+        command = command.replace("{playerX}", String.valueOf((int)
+                Math.round(player.getLocation().getX())));
+        command = command.replace("{playerY}", String.valueOf((int)
+                Math.round(player.getLocation().getY())));
+        command = command.replace("{playerZ}", String.valueOf((int)
+                Math.round(player.getLocation().getZ())));
 
         return command;
     }

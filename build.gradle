@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'com.diffplug.spotless' version '8.9.0'
 }
 
 group = 'dev.is_a.kre0lidge.infernalmobs'
@@ -22,4 +23,20 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+spotless {
+  java {
+
+    removeUnusedImports()
+    forbidWildcardImports()
+    forbidModuleImports()
+
+    cleanthat()
+
+    palantirJavaFormat()
+    
+    importOrder('', '\\n', 'java|javax', '\\n', 'org.bukkit|io.papermc', '\\n', '\\#')
+
+  }
 }

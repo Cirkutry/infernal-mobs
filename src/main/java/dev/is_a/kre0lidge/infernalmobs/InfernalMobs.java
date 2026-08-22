@@ -1,5 +1,14 @@
 package dev.is_a.kre0lidge.infernalmobs;
 
+import dev.is_a.kre0lidge.infernalmobs.commands.CommandManager;
+import dev.is_a.kre0lidge.infernalmobs.infernal.MagicManager;
+import dev.is_a.kre0lidge.infernalmobs.listeners.EventListener;
+import dev.is_a.kre0lidge.infernalmobs.loot.ConsumeEffectHandler;
+import dev.is_a.kre0lidge.infernalmobs.loot.DiviningStaff;
+import dev.is_a.kre0lidge.infernalmobs.loot.LootManager;
+import dev.is_a.kre0lidge.infernalmobs.loot.PotionEffectHandler;
+import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -10,6 +19,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import java.util.logging.Level;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.DyeColor;
@@ -49,15 +59,6 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.BlockIterator;
 import org.bukkit.util.Vector;
-
-import dev.is_a.kre0lidge.infernalmobs.commands.CommandManager;
-import dev.is_a.kre0lidge.infernalmobs.infernal.MagicManager;
-import dev.is_a.kre0lidge.infernalmobs.listeners.EventListener;
-import dev.is_a.kre0lidge.infernalmobs.loot.ConsumeEffectHandler;
-import dev.is_a.kre0lidge.infernalmobs.loot.DiviningStaff;
-import dev.is_a.kre0lidge.infernalmobs.loot.LootManager;
-import dev.is_a.kre0lidge.infernalmobs.loot.PotionEffectHandler;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
 
 public class InfernalMobs extends JavaPlugin implements Listener {
     GUI gui;
@@ -213,12 +214,9 @@ public class InfernalMobs extends JavaPlugin implements Listener {
             }
             if (aList == null) {
                 if (this.saveFile.getString(ent.getUniqueId().toString()) != null) {
-                    aList =
-                            new ArrayList<>(
-                                    Arrays.asList(
-                                            this.saveFile
-                                                    .getString(ent.getUniqueId().toString())
-                                                    .split(",")));
+                    aList = new ArrayList<>(Arrays.asList(this.saveFile
+                            .getString(ent.getUniqueId().toString())
+                            .split(",")));
                     String list = getPowerString(ent, aList);
                     ent.setMetadata("infernalMetadata", new FixedMetadataValue(this, list));
                 } else {
@@ -274,9 +272,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                     if (randomNum == 1) {
                                         List<String> aList = getAbilitiesAmount(e);
                                         if (getConfig().contains("levelChance." + aList.size())) {
-                                            int sc =
-                                                    getConfig()
-                                                            .getInt("levelChance." + aList.size());
+                                            int sc = getConfig().getInt("levelChance." + aList.size());
                                             int randomNum2 = new Random().nextInt(sc - min) + min;
                                             if (randomNum2 != 1) {
                                                 return;
@@ -284,23 +280,11 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                         }
                                         InfernalMob newMob;
                                         if (aList.contains("1up")) {
-                                            newMob =
-                                                    new InfernalMob(
-                                                            e,
-                                                            id,
-                                                            true,
-                                                            aList,
-                                                            2,
-                                                            InfernalMobs.this.getEffect());
+                                            newMob = new InfernalMob(
+                                                    e, id, true, aList, 2, InfernalMobs.this.getEffect());
                                         } else {
-                                            newMob =
-                                                    new InfernalMob(
-                                                            e,
-                                                            id,
-                                                            true,
-                                                            aList,
-                                                            1,
-                                                            InfernalMobs.this.getEffect());
+                                            newMob = new InfernalMob(
+                                                    e, id, true, aList, 1, InfernalMobs.this.getEffect());
                                         }
 
                                         SpawnEvent infernalEvent = new SpawnEvent(e, newMob);
@@ -319,27 +303,20 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                         if (getConfig().getBoolean("enableSpawnMessages")) {
                                             if (getConfig().getList("spawnMessages") != null) {
                                                 ArrayList<String> spawnMessageList =
-                                                        (ArrayList)
-                                                                getConfig()
-                                                                        .getList("spawnMessages");
+                                                        (ArrayList) getConfig().getList("spawnMessages");
                                                 Random randomGenerator = new Random();
-                                                int index =
-                                                        randomGenerator.nextInt(
-                                                                spawnMessageList.size());
+                                                int index = randomGenerator.nextInt(spawnMessageList.size());
                                                 String spawnMessage = spawnMessageList.get(index);
 
                                                 spawnMessage = LootUtils.hex(spawnMessage);
                                                 if (e.getCustomName() != null) {
-                                                    spawnMessage =
-                                                            spawnMessage.replace(
-                                                                    "mob", e.getCustomName());
+                                                    spawnMessage = spawnMessage.replace("mob", e.getCustomName());
                                                 } else {
-                                                    spawnMessage =
-                                                            spawnMessage.replace(
-                                                                    "mob",
-                                                                    e.getType()
-                                                                            .toString()
-                                                                            .toLowerCase());
+                                                    spawnMessage = spawnMessage.replace(
+                                                            "mob",
+                                                            e.getType()
+                                                                    .toString()
+                                                                    .toLowerCase());
                                                 }
                                                 int r = getConfig().getInt("spawnMessageRadius");
                                                 if (r == -1) {
@@ -357,8 +334,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                                     }
                                                 }
                                             } else {
-                                                this.getLogger()
-                                                        .warning("No valid spawn messages found!");
+                                                this.getLogger().warning("No valid spawn messages found!");
                                             }
                                         }
                                     }
@@ -369,10 +345,9 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     public void addHealth(Entity ent, List<String> powerList) {
-        double maxHealth =
-                ((LivingEntity) ent)
-                        .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
-                        .getBaseValue();
+        double maxHealth = ((LivingEntity) ent)
+                .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
+                .getBaseValue();
         float setHealth;
         if (getConfig().getBoolean("healthByPower")) {
             int mobIndex = idSearch(ent.getUniqueId());
@@ -445,8 +420,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
             evil = true;
         }
         Zombie g = (Zombie) l.getWorld().spawnEntity(l, EntityType.ZOMBIE);
-        g.addPotionEffect(
-                new PotionEffect(org.bukkit.potion.PotionEffectType.INVISIBILITY, 199999980, 1));
+        g.addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.INVISIBILITY, 199999980, 1));
         g.setCanPickupItems(false);
 
         ItemStack chest = new ItemStack(Material.LEATHER_CHESTPLATE, 1);
@@ -461,8 +435,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
             meta.setColor(evil ? Color.BLACK : Color.WHITE);
             chest.setItemMeta(meta);
         }
-        chest.addUnsafeEnchantment(
-                org.bukkit.enchantments.Enchantment.PROTECTION, new Random().nextInt(10) + 1);
+        chest.addUnsafeEnchantment(org.bukkit.enchantments.Enchantment.PROTECTION, new Random().nextInt(10) + 1);
         ItemMeta m = skull.getItemMeta();
         m.setDisplayName(LootUtils.hex("&fGhost Head"));
         skull.setItemMeta(m);
@@ -552,7 +525,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     public void displayEffect(Location l, String effect) {
-        if ((effect == null) || (effect.equals(""))) {
+        if ((effect == null) || (effect.isEmpty())) {
             effect = getEffect();
         }
         String[] split = effect.split(":");
@@ -605,60 +578,42 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                             int randomNum = rand.nextInt(max - min) + min;
                             if (ability.equals("cloaked")) {
                                 ((LivingEntity) mob)
-                                        .addPotionEffect(
-                                                new PotionEffect(
-                                                        org.bukkit.potion.PotionEffectType
-                                                                .INVISIBILITY,
-                                                        40,
-                                                        1));
+                                        .addPotionEffect(new PotionEffect(
+                                                org.bukkit.potion.PotionEffectType.INVISIBILITY, 40, 1));
                             } else if (ability.equals("armoured")) {
                                 if ((!(mob instanceof Skeleton)) && (!(mob instanceof Zombie))) {
                                     ((LivingEntity) mob)
-                                            .addPotionEffect(
-                                                    new PotionEffect(
-                                                            PotionEffectType.RESISTANCE, 40, 1));
+                                            .addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 40, 1));
                                 }
                             } else if (ability.equals("1up")) {
                                 if (((org.bukkit.entity.Damageable) mob).getHealth() <= 5) {
                                     InfernalMob oneUpper = infernalList.get(index);
                                     if (oneUpper.lives > 1) {
                                         ((LivingEntity) mob)
-                                                .setHealth(
-                                                        ((LivingEntity) mob)
-                                                                .getAttribute(
-                                                                        org.bukkit.attribute
-                                                                                .Attribute
-                                                                                .MAX_HEALTH)
-                                                                .getBaseValue());
+                                                .setHealth(((LivingEntity) mob)
+                                                        .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
+                                                        .getBaseValue());
                                         oneUpper.setLives(oneUpper.lives - 1);
                                     }
                                 }
                             } else if (ability.equals("sprint")) {
-                                ((LivingEntity) mob)
-                                        .addPotionEffect(
-                                                new PotionEffect(PotionEffectType.SPEED, 40, 1));
+                                ((LivingEntity) mob).addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 40, 1));
                             } else if (ability.equals("molten")) {
                                 ((LivingEntity) mob)
-                                        .addPotionEffect(
-                                                new PotionEffect(
-                                                        PotionEffectType.FIRE_RESISTANCE, 40, 1));
+                                        .addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 40, 1));
                             } else if (ability.equals("tosser")) {
                                 if (randomNum < 6) {
                                     double radius = 6D;
                                     ArrayList<Player> near =
                                             (ArrayList<Player>) mob.getWorld().getPlayers();
                                     for (Player player : near) {
-                                        if (player.getLocation().distance(mob.getLocation())
-                                                <= radius) {
+                                        if (player.getLocation().distance(mob.getLocation()) <= radius) {
                                             if ((!player.isSneaking())
-                                                    && (!player.getGameMode()
-                                                            .equals(GameMode.CREATIVE))) {
-                                                player.setVelocity(
-                                                        mob.getLocation()
-                                                                .toVector()
-                                                                .subtract(
-                                                                        player.getLocation()
-                                                                                .toVector()));
+                                                    && (!player.getGameMode().equals(GameMode.CREATIVE))) {
+                                                player.setVelocity(mob.getLocation()
+                                                        .toVector()
+                                                        .subtract(player.getLocation()
+                                                                .toVector()));
                                             }
                                         }
                                     }
@@ -669,55 +624,36 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                     ArrayList<Player> near =
                                             (ArrayList<Player>) mob.getWorld().getPlayers();
                                     for (Player player : near) {
-                                        if (player.getLocation().distance(mob.getLocation())
-                                                <= radius) {
+                                        if (player.getLocation().distance(mob.getLocation()) <= radius) {
                                             Location feetBlock = player.getLocation();
                                             feetBlock.setY(feetBlock.getY() - 2);
-                                            Block block =
-                                                    feetBlock.getWorld().getBlockAt(feetBlock);
+                                            Block block = feetBlock.getWorld().getBlockAt(feetBlock);
                                             if ((!block.getType().equals(Material.AIR))
-                                                    && (!player.getGameMode()
-                                                            .equals(GameMode.CREATIVE))) {
+                                                    && (!player.getGameMode().equals(GameMode.CREATIVE))) {
                                                 int amount = 6;
-                                                if (getConfig().getString("gravityLevitateLength")
-                                                        != null) {
-                                                    amount =
-                                                            getConfig()
-                                                                    .getInt(
-                                                                            "gravityLevitateLength");
+                                                if (getConfig().getString("gravityLevitateLength") != null) {
+                                                    amount = getConfig().getInt("gravityLevitateLength");
                                                 }
                                                 magic.levitate(player, amount);
                                             }
                                         }
                                     }
                                 }
-                            } else if ((ability.equals("ghastly"))
-                                    || (ability.equals("necromancer"))) {
+                            } else if ((ability.equals("ghastly")) || (ability.equals("necromancer"))) {
                                 if ((randomNum == 6) && (!mob.isDead())) {
                                     double radius = 20D;
                                     ArrayList<Player> near =
                                             (ArrayList<Player>) mob.getWorld().getPlayers();
                                     for (Player player : near) {
-                                        if ((player.getLocation().distance(mob.getLocation())
-                                                        <= radius)
-                                                && (!player.getGameMode()
-                                                        .equals(GameMode.CREATIVE))) {
+                                        if ((player.getLocation().distance(mob.getLocation()) <= radius)
+                                                && (!player.getGameMode().equals(GameMode.CREATIVE))) {
                                             Fireball fb = null;
                                             if (ability.equals("ghastly")) {
-                                                fb =
-                                                        ((LivingEntity) mob)
-                                                                .launchProjectile(Fireball.class);
+                                                fb = ((LivingEntity) mob).launchProjectile(Fireball.class);
                                                 player.getWorld()
-                                                        .playSound(
-                                                                player.getLocation(),
-                                                                Sound.AMBIENT_CAVE,
-                                                                5,
-                                                                1);
+                                                        .playSound(player.getLocation(), Sound.AMBIENT_CAVE, 5, 1);
                                             } else {
-                                                fb =
-                                                        ((LivingEntity) mob)
-                                                                .launchProjectile(
-                                                                        WitherSkull.class);
+                                                fb = ((LivingEntity) mob).launchProjectile(WitherSkull.class);
                                             }
                                             moveToward(fb, player.getLocation(), 0.6D);
                                         }
@@ -731,7 +667,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         } catch (Exception x) {
             x.printStackTrace();
         }
-        serverTime = serverTime + 1;
+        serverTime += 1;
         Bukkit.getServer().getScheduler().scheduleSyncDelayedTask(this, () -> showEffect(), 20);
     }
 
@@ -784,9 +720,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                 this.potionEffectHandler.checkPlayerPotionEffects(p);
             }
         }
-        Bukkit.getServer()
-                .getScheduler()
-                .scheduleSyncDelayedTask(this, this::applyEffect, (10 * 20));
+        Bukkit.getServer().getScheduler().scheduleSyncDelayedTask(this, this::applyEffect, (10 * 20));
     }
 
     public void doEffect(Player player, final Entity mob, boolean playerIsVictim) {
@@ -800,8 +734,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
             if (idSearch(id) != -1) {
                 List<String> abilityList = findMobAbilities(id);
                 if ((!player.isDead()) && (!mob.isDead())) {
-                    for (String ability : abilityList)
-                        magic.doMagic(player, mob, playerIsVictim, ability, id);
+                    for (String ability : abilityList) magic.doMagic(player, mob, playerIsVictim, ability, id);
                 }
             }
         } catch (Exception e) {
@@ -828,43 +761,41 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     private List<String> getAbilities(int amount) {
-        List<String> allAbilitiesList =
-                new ArrayList<>(
-                        Arrays.asList(
-                                "confusing",
-                                "ghost",
-                                "morph",
-                                "mounted",
-                                "flying",
-                                "gravity",
-                                "firework",
-                                "necromancer",
-                                "archer",
-                                "molten",
-                                "mama",
-                                "potions",
-                                "explode",
-                                "berserk",
-                                "weakness",
-                                "vengeance",
-                                "webber",
-                                "storm",
-                                "sprint",
-                                "lifesteal",
-                                "ghastly",
-                                "ender",
-                                "cloaked",
-                                "1up",
-                                "sapper",
-                                "rust",
-                                "bullwark",
-                                "quicksand",
-                                "thief",
-                                "tosser",
-                                "withering",
-                                "blinding",
-                                "armoured",
-                                "poisonous"));
+        List<String> allAbilitiesList = new ArrayList<>(Arrays.asList(
+                "confusing",
+                "ghost",
+                "morph",
+                "mounted",
+                "flying",
+                "gravity",
+                "firework",
+                "necromancer",
+                "archer",
+                "molten",
+                "mama",
+                "potions",
+                "explode",
+                "berserk",
+                "weakness",
+                "vengeance",
+                "webber",
+                "storm",
+                "sprint",
+                "lifesteal",
+                "ghastly",
+                "ender",
+                "cloaked",
+                "1up",
+                "sapper",
+                "rust",
+                "bullwark",
+                "quicksand",
+                "thief",
+                "tosser",
+                "withering",
+                "blinding",
+                "armoured",
+                "poisonous"));
         List<String> abilityList = new ArrayList<>();
         int min = 1;
         for (int i = 0; i < amount; i++) {
@@ -878,7 +809,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                     allAbilitiesList.remove(randomNum);
                 } else {
                     allAbilitiesList.remove(randomNum);
-                    i = i - 1;
+                    i -= 1;
                 }
             } else this.getLogger().log(Level.WARNING, "Ability: " + ab + " is not set!");
         }
@@ -909,13 +840,12 @@ public class InfernalMobs extends JavaPlugin implements Listener {
 
     public Entity getTarget(final Player player) {
 
-        BlockIterator iterator =
-                new BlockIterator(
-                        player.getWorld(),
-                        player.getLocation().toVector(),
-                        player.getEyeLocation().getDirection(),
-                        0,
-                        100);
+        BlockIterator iterator = new BlockIterator(
+                player.getWorld(),
+                player.getLocation().toVector(),
+                player.getEyeLocation().getDirection(),
+                0,
+                100);
         while (iterator.hasNext()) {
             Block item = iterator.next();
             for (Entity entity : player.getNearbyEntities(100, 100, 100)) {
@@ -923,7 +853,10 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                 for (int x = -acc; x < acc; x++)
                     for (int z = -acc; z < acc; z++)
                         for (int y = -acc; y < acc; y++)
-                            if (entity.getLocation().getBlock().getRelative(x, y, z).equals(item)) {
+                            if (entity.getLocation()
+                                    .getBlock()
+                                    .getRelative(x, y, z)
+                                    .equals(item)) {
                                 return entity;
                             }
             }
@@ -935,8 +868,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         Entity bat = ent.getWorld().spawnEntity(ent.getLocation(), EntityType.BAT);
         bat.setVelocity(new Vector(0, 1, 0));
         bat.addPassenger(ent);
-        ((LivingEntity) bat)
-                .addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 999999, 1));
+        ((LivingEntity) bat).addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 999999, 1));
     }
 
     public void giveMobGear(Entity mob, boolean naturalSpawn) {
@@ -1030,9 +962,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
             if (EntityType.valueOf(mount.toUpperCase()) != null
                     && (!EntityType.valueOf(mount.toUpperCase()).equals(EntityType.ENDER_DRAGON))) {
                 Entity liveMount =
-                        mob.getWorld()
-                                .spawnEntity(
-                                        mob.getLocation(), EntityType.valueOf(mount.toUpperCase()));
+                        mob.getWorld().spawnEntity(mob.getLocation(), EntityType.valueOf(mount.toUpperCase()));
 
                 this.mountList.put(liveMount, mob);
                 liveMount.addPassenger(mob);
@@ -1081,14 +1011,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     public void displayParticle(
-            String effect,
-            World w,
-            double x,
-            double y,
-            double z,
-            double radius,
-            int speed,
-            int amount) {
+            String effect, World w, double x, double y, double z, double radius, int speed, int amount) {
         amount = (amount <= 0) ? 1 : amount;
         Location l = new Location(w, x, y, z);
         try {
@@ -1149,8 +1072,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     public String getLocationName(Location l) {
-        return (l.getX() + "." + l.getY() + "." + l.getZ() + l.getWorld().getName())
-                .replace(".", "");
+        return (l.getX() + "." + l.getY() + "." + l.getZ() + l.getWorld().getName()).replace(".", "");
     }
 
     public Block blockNear(Location l, Material mat, int radius) {

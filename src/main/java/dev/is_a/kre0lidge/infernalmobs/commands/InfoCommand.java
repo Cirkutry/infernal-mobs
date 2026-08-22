@@ -1,10 +1,11 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
 import java.util.ArrayList;
+
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-
-import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 
 public class InfoCommand extends BaseCommand {
 

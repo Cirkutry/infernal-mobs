@@ -1,8 +1,8 @@
 package dev.is_a.kre0lidge.infernalmobs.commands;
 
-import org.bukkit.command.CommandSender;
-
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
+import org.bukkit.command.CommandSender;
 
 public class HelpCommand extends BaseCommand {
 
@@ -27,9 +27,8 @@ public class HelpCommand extends BaseCommand {
     }
 
     private void throwError(CommandSender sender) {
-        sender.sendMessage(
-                localeManager.getMessage(
-                        "commands.help.header", plugin.getPluginMeta().getVersion()));
+        sender.sendMessage(localeManager.getMessage(
+                "commands.help.header", plugin.getPluginMeta().getVersion()));
         sender.sendMessage(localeManager.getMessage("commands.reload.usage"));
         sender.sendMessage(localeManager.getMessage("commands.info.usage"));
         sender.sendMessage(localeManager.getMessage("commands.giveloot.usage"));

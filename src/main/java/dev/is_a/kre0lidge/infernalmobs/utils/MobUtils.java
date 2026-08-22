@@ -1,10 +1,10 @@
 package dev.is_a.kre0lidge.infernalmobs.utils;
 
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-
 import dev.is_a.kre0lidge.infernalmobs.InfernalMob;
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 
 public class MobUtils {
 
