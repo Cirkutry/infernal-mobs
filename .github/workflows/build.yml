@@ -12,20 +12,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '25'
 
-      - name: Build with Maven
-        run: mvn clean package
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
 
-      - name: Upload plugin jar
-        uses: actions/upload-artifact@v4
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build
+
+      - name: Get jar filename
+        if: github.event_name != 'pull_request'
+        id: jar_name
+        run: |
+          JAR=$(basename build/libs/*.jar .jar)
+          echo "JAR_NAME=$JAR" >> "$GITHUB_OUTPUT"
+      - name: Upload Build Artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
         with:
-          name: InfernalMobsReloaded
-          path: |
-            target/InfernalMobsReloaded-*.jar
-            !target/original-*.jar
+          name: ${{ steps.jar_name.outputs.JAR_NAME }}
+          path: build/libs/*.jar
