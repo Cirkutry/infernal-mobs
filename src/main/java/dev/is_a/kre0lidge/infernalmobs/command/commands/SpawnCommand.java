@@ -1,7 +1,9 @@
-package dev.is_a.kre0lidge.infernalmobs.commands;
+package dev.is_a.kre0lidge.infernalmobs.command.commands;
 
 import dev.is_a.kre0lidge.infernalmobs.InfernalMob;
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.command.CommandUtils;
+import dev.is_a.kre0lidge.infernalmobs.config.LocaleManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;

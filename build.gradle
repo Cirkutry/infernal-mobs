@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'com.diffplug.spotless' version '8.9.0'
+    id 'com.diffplug.spotless' version '8.12.0'
 }
 
 group = 'dev.is_a.kre0lidge.infernalmobs'
@@ -14,11 +14,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+  compileOnly("io.papermc.paper:paper-api:26.3.build.+")
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -26,17 +26,13 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 spotless {
-  java {
-
-    removeUnusedImports()
-    forbidWildcardImports()
-    forbidModuleImports()
-
-    cleanthat()
-
-    palantirJavaFormat()
-    
-    importOrder('', '\\n', 'java|javax', '\\n', 'org.bukkit|io.papermc', '\\n', '\\#')
-
+    java {
+        shortenFullyQualifiedTypes()
+        removeUnusedImports()
+        forbidWildcardImports()
+        forbidModuleImports()
+        cleanthat()
+        palantirJavaFormat()
+        importOrder('', '\\n', 'java|javax', '\\n', 'org.bukkit|io.papermc', '\\n', '\\#')
   }
 }

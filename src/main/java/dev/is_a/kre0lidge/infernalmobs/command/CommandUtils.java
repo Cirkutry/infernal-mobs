@@ -1,4 +1,4 @@
-package dev.is_a.kre0lidge.infernalmobs.commands;
+package dev.is_a.kre0lidge.infernalmobs.command;
 
 import java.util.Arrays;
 import java.util.List;

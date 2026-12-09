@@ -15,7 +15,7 @@ This project is a fork of the [original](https://www.spigotmc.org/resources/infe
 
 ### 📦 Version Compatibility
 
-Officially only tested on 1.21.11 (26.x support will be added soon!) and as such issues in older versions will not be fixed in this fork. Use the upstream project if needed!
+Currently being tested on `26.3`. Support for lower versions are currently planned.
 
 ### LICENSE
 

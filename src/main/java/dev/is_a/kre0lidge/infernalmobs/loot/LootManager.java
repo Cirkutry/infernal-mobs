@@ -126,7 +126,7 @@ public class LootManager {
      * - playerY: Player's Y coordinate (rounded)
      * - playerZ: Player's Z coordinate (rounded)
      */
-    private String replaceCommandVariables(String command, org.bukkit.entity.Player player) {
+    private String replaceCommandVariables(String command, Player player) {
 
         command = command.replace("{player}", player.getName());
 

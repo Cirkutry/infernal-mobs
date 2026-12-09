@@ -14,10 +14,12 @@ import java.util.logging.Level;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.FireworkEffect;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Chicken;
@@ -175,7 +177,7 @@ public class MagicManager {
                     plugin.addHealth(newEnt, aList);
                     if (h
                             >= ((LivingEntity) newEnt)
-                                    .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
+                                    .getAttribute(Attribute.MAX_HEALTH)
                                     .getBaseValue()) {
                         return;
                     }
@@ -219,11 +221,9 @@ public class MagicManager {
                     eq.setItemInMainHand(null);
                 }
             } else if ((ability.equals("quicksand")) && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) vic)
-                        .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.SLOWNESS, 180, 1));
+                ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, 180, 1));
             } else if ((ability.equals("bullwark")) && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) atc)
-                        .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.RESISTANCE, 500, 2));
+                ((LivingEntity) atc).addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 500, 2));
             } else if ((ability.equals("rust")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                 ItemStack damItem = ((Player) vic).getInventory().getItemInMainHand();
                 if (((randomNum <= 3) || (randomNum == 1)) && (damItem.getMaxStackSize() == 1)) {
@@ -231,8 +231,7 @@ public class MagicManager {
                     ((Damageable) damItem.getItemMeta()).setDamage(cDur + 20);
                 }
             } else if ((ability.equals("sapper")) && (isLegitVictim(atc, playerIsVictim, ability))) {
-                ((LivingEntity) vic)
-                        .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.HUNGER, 500, 1), true);
+                ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 500, 1), true);
             } else if ((!ability.equals("1up")) || (!isLegitVictim(atc, playerIsVictim, ability))) {
                 Location needAir2;
                 if ((ability.equals("ender")) && (isLegitVictim(atc, playerIsVictim, ability))) {
@@ -264,8 +263,7 @@ public class MagicManager {
                         }
                     }
                 } else if ((ability.equals("lifesteal")) && (isLegitVictim(atc, playerIsVictim, ability))) {
-                    ((LivingEntity) atc)
-                            .addPotionEffect(new PotionEffect(org.bukkit.potion.PotionEffectType.REGENERATION, 20, 1));
+                    ((LivingEntity) atc).addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 20, 1));
                 } else if ((!ability.equals("cloaked")) || (!isLegitVictim(atc, playerIsVictim, ability))) {
                     if ((ability.equals("storm")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                         if (((randomNum <= 2) || (randomNum == 1)) && (!atc.isDead())) {
@@ -306,9 +304,7 @@ public class MagicManager {
                                 }
                             }
                         } else if ((ability.equals("weakness")) && (isLegitVictim(atc, playerIsVictim, ability))) {
-                            ((LivingEntity) vic)
-                                    .addPotionEffect(
-                                            new PotionEffect(org.bukkit.potion.PotionEffectType.WEAKNESS, 500, 1));
+                            ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 500, 1));
                             ((LivingEntity) vic).addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 500, 1));
                         } else if ((ability.equals("berserk")) && (isLegitVictim(atc, playerIsVictim, ability))) {
                             if ((randomNum >= 5) && (!atc.isDead())) {
@@ -568,9 +564,9 @@ public class MagicManager {
     private void launchFirework(Location l, Color c, int speed) {
         Firework fw = l.getWorld().spawn(l, Firework.class);
         FireworkMeta meta = fw.getFireworkMeta();
-        meta.addEffect(org.bukkit.FireworkEffect.builder()
+        meta.addEffect(FireworkEffect.builder()
                 .withColor(c)
-                .with(org.bukkit.FireworkEffect.Type.BALL_LARGE)
+                .with(FireworkEffect.Type.BALL_LARGE)
                 .build());
         fw.setFireworkMeta(meta);
         fw.setVelocity(l.getDirection().multiply(speed));

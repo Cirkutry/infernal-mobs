@@ -2,7 +2,7 @@ package dev.is_a.kre0lidge.infernalmobs.listeners;
 
 import dev.is_a.kre0lidge.infernalmobs.GUI;
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.commands.InfoCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.InfoCommand;
 import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
 
 import java.io.IOException;
@@ -330,7 +330,7 @@ public class EventListener implements Listener {
             String name = plugin.getLocationName(e.getBlock().getLocation());
             if (plugin.saveFile.getString("infernalSpawners." + name) != null) {
                 plugin.saveFile.set("infernalSpawners." + name, null);
-                plugin.saveFile.save(plugin.saveYML);
+                plugin.saveFile.save(plugin.getFileManager().getSaveYML());
                 if (e.getPlayer().isOp()) {
                     e.getPlayer().sendMessage(LootUtils.hex("&cYou broke an infernal mob spawner!"));
                 }

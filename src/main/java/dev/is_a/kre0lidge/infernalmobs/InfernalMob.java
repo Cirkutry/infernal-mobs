@@ -23,11 +23,7 @@ public class InfernalMob {
     }
 
     public String toString() {
-        return "Name: "
-                + this.entity.getType().name()
-                + " Infernal: "
-                + this.infernal
-                + "Abilities:"
+        return "Name: " + this.entity.getType().name() + " Infernal: " + this.infernal + "Abilities:"
                 + this.abilityList;
     }
 

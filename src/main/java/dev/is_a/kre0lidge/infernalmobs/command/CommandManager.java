@@ -1,6 +1,16 @@
-package dev.is_a.kre0lidge.infernalmobs.commands;
+package dev.is_a.kre0lidge.infernalmobs.command;
 
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.BaseCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.GiveLootCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.HelpCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.InfoCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.ReloadCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.SetLootCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.SetSpawnerCommand;
+import dev.is_a.kre0lidge.infernalmobs.command.commands.SpawnCommand;
+import dev.is_a.kre0lidge.infernalmobs.config.FileManager;
+import dev.is_a.kre0lidge.infernalmobs.config.LocaleManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,10 +26,10 @@ public class CommandManager implements TabExecutor {
     private final Map<String, BaseCommand> commands;
     private final LocaleManager localeManager;
 
-    public CommandManager(InfernalMobs plugin) throws Exception {
+    public CommandManager(InfernalMobs plugin, FileManager fileManager) throws Exception {
         this.plugin = plugin;
         this.commands = new HashMap<>();
-        this.localeManager = new LocaleManager(plugin);
+        this.localeManager = new LocaleManager(plugin, fileManager);
         registerCommands();
     }
 
