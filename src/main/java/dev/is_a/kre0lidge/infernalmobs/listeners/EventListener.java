@@ -1,9 +1,9 @@
 package dev.is_a.kre0lidge.infernalmobs.listeners;
 
-import dev.is_a.kre0lidge.infernalmobs.GUI;
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 import dev.is_a.kre0lidge.infernalmobs.command.commands.InfoCommand;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.gui.GUI;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -134,25 +134,25 @@ public class EventListener implements Listener {
 
             int infernalIndex = plugin.idSearch(ent.getUniqueId());
             if (infernalIndex == -1) {
-                p.sendMessage(LootUtils.hex("&cNot an infernal mob!"));
+                p.sendMessage(LootUtil.hex("&cNot an infernal mob!"));
                 return;
             }
 
-            p.sendMessage(LootUtils.hex("&6Infernal Mob Info:"));
+            p.sendMessage(LootUtil.hex("&6Infernal Mob Info:"));
 
             String name = "";
             try {
                 name = ent.getCustomName();
             } catch (Exception ignored) {
             }
-            p.sendMessage(LootUtils.hex("&eName: &f" + name));
-            p.sendMessage(LootUtils.hex(
+            p.sendMessage(LootUtil.hex("&eName: &f" + name));
+            p.sendMessage(LootUtil.hex(
                     "&eSaved: &f" + plugin.saveFile.getString(ent.getUniqueId().toString())));
-            p.sendMessage(LootUtils.hex("&eHealth: &f"
+            p.sendMessage(LootUtil.hex("&eHealth: &f"
                     + ((LivingEntity) ent)
                             .getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH)
                             .getValue()));
-            p.sendMessage(LootUtils.hex("&eInfernal Index: &f" + infernalIndex));
+            p.sendMessage(LootUtil.hex("&eInfernal Index: &f" + infernalIndex));
         }
     }
 
@@ -332,7 +332,7 @@ public class EventListener implements Listener {
                 plugin.saveFile.set("infernalSpawners." + name, null);
                 plugin.saveFile.save(plugin.getFileManager().getSaveYML());
                 if (e.getPlayer().isOp()) {
-                    e.getPlayer().sendMessage(LootUtils.hex("&cYou broke an infernal mob spawner!"));
+                    e.getPlayer().sendMessage(LootUtil.hex("&cYou broke an infernal mob spawner!"));
                 }
             }
         }
@@ -364,7 +364,7 @@ public class EventListener implements Listener {
                             .getHelmet()
                             .getItemMeta()
                             .getDisplayName()
-                            .equals(LootUtils.hex("&fGhost Head"))) {
+                            .equals(LootUtil.hex("&fGhost Head"))) {
                         isGhost = true;
                     }
                 } catch (Exception localException1) {
@@ -389,7 +389,7 @@ public class EventListener implements Listener {
                         Random randomGenerator = new Random();
                         int index = randomGenerator.nextInt(deathMessagesList.size());
                         String deathMessage = deathMessagesList.get(index);
-                        deathMessage = LootUtils.hex(deathMessage);
+                        deathMessage = LootUtil.hex(deathMessage);
 
                         String mobName = event.getEntity().getType().getName().replace("_", " ");
                         mobName = mobName.substring(0, 1).toUpperCase() + mobName.substring(1);
@@ -399,7 +399,7 @@ public class EventListener implements Listener {
                         if (plugin.getConfig().contains("levelPrefixes." + mobLevel)) {
                             prefix = plugin.getConfig().getString("levelPrefixes." + mobLevel);
                         }
-                        prefix = LootUtils.hex(prefix);
+                        prefix = LootUtil.hex(prefix);
 
                         String weaponName = "fist";
                         if ((player.getInventory().getItemInMainHand() != null)

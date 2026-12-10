@@ -1,8 +1,8 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
-import dev.is_a.kre0lidge.infernalmobs.utils.MobUtils;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
+import dev.is_a.kre0lidge.infernalmobs.util.MobUtil;
 import net.md_5.bungee.api.ChatColor;
 
 import java.util.ArrayList;
@@ -53,7 +53,7 @@ public class DiviningStaff {
 
         String name = config.getString(configPath + ".name");
         if (name != null) {
-            name = LootUtils.hex(name);
+            name = LootUtil.hex(name);
             meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', name));
         }
 
@@ -61,7 +61,7 @@ public class DiviningStaff {
         if (loreConfig != null && !loreConfig.isEmpty()) {
             List<String> lore = new ArrayList<>();
             for (String line : loreConfig) {
-                line = LootUtils.hex(line);
+                line = LootUtil.hex(line);
                 lore.add(ChatColor.translateAlternateColorCodes('&', line));
             }
             meta.setLore(lore);
@@ -84,12 +84,12 @@ public class DiviningStaff {
         if (staff == null) {
             staff = getItem(
                     Material.BLAZE_ROD,
-                    LootUtils.hex("&6&lDivining Rod"),
+                    LootUtil.hex("&6&lDivining Rod"),
                     1,
                     Arrays.asList("Click to find infernal mobs."));
         }
 
-        if (LootUtils.isEnchantedFromConfig("diviningRod", plugin.getConfig())) {
+        if (LootUtil.isEnchantedFromConfig("diviningRod", plugin.getConfig())) {
             ItemMeta meta = staff.getItemMeta();
             if (meta != null) {
                 meta.addEnchant(Enchantment.CHANNELING, 1, true);
@@ -165,7 +165,7 @@ public class DiviningStaff {
                     .getItemMeta()
                     .getDisplayName()
                     .equals(s.getItemMeta().getDisplayName())) {
-                Entity b = MobUtils.getNearbyBoss(p, plugin);
+                Entity b = MobUtil.getNearbyBoss(p, plugin);
 
                 if (b != null) {
                     boolean took = false;
@@ -178,7 +178,7 @@ public class DiviningStaff {
                             break;
                         }
                     if (!took) {
-                        p.sendMessage(LootUtils.hex("&cYou need blaze powder to use this!"));
+                        p.sendMessage(LootUtil.hex("&cYou need blaze powder to use this!"));
                         return;
                     }
 
@@ -231,7 +231,7 @@ public class DiviningStaff {
         int speed = -1;
         int amount = 1;
         double r = 0;
-        String particle = LootUtils.getParticleFromConfig("diviningRod", plugin.getConfig());
+        String particle = LootUtil.getParticleFromConfig("diviningRod", plugin.getConfig());
         plugin.displayParticle(particle, loc.getWorld(), loc.getX(), loc.getY(), loc.getZ(), r, speed, amount);
     }
 

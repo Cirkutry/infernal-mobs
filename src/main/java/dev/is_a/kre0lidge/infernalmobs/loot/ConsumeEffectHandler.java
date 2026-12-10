@@ -1,7 +1,7 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -38,7 +38,7 @@ public class ConsumeEffectHandler {
         for (Map<?, ?> potionConfig : potionEffects) {
             String potionTypeName = String.valueOf(potionConfig.get("type"));
 
-            PotionEffectType potionEffectType = LootUtils.getPotionEffectType(potionTypeName);
+            PotionEffectType potionEffectType = LootUtil.getPotionEffectType(potionTypeName);
             if (potionEffectType == null) {
                 continue;
             }
@@ -84,7 +84,7 @@ public class ConsumeEffectHandler {
         if (entity instanceof Player) {
             String message = effectSection.getString("message");
             if (message != null) {
-                ((Player) entity).sendMessage(LootUtils.hex(message));
+                ((Player) entity).sendMessage(LootUtil.hex(message));
             }
         }
     }

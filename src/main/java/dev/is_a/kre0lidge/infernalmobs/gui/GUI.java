@@ -1,7 +1,8 @@
-package dev.is_a.kre0lidge.infernalmobs;
+package dev.is_a.kre0lidge.infernalmobs.gui;
 
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
-import dev.is_a.kre0lidge.infernalmobs.utils.MobUtils;
+import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
+import dev.is_a.kre0lidge.infernalmobs.util.MobUtil;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -38,7 +39,7 @@ public class GUI implements Listener {
     }
 
     public static void fixBar(Player p) {
-        Entity b = MobUtils.getNearbyBoss(p, plugin);
+        Entity b = MobUtil.getNearbyBoss(p, plugin);
         if (b != null) {
             if (b.isDead() || ((Damageable) b).getHealth() <= 0) {
                 if (plugin.getConfig().getBoolean("enableBossBar")) {
@@ -83,7 +84,7 @@ public class GUI implements Listener {
             prefix = plugin.getConfig().getString("levelPrefixes." + oldMobAbilityList.size());
         }
 
-        prefix = LootUtils.hex(prefix);
+        prefix = LootUtil.hex(prefix);
 
         title = title.replace("<prefix>", prefix);
         title = title.replace("<mobName>", mobName);
@@ -106,7 +107,7 @@ public class GUI implements Listener {
         }
 
         title = title.replace("<abilities>", abilities);
-        title = LootUtils.hex(title);
+        title = LootUtil.hex(title);
 
         if (!bossBars.containsKey(e)) {
 
@@ -233,10 +234,10 @@ public class GUI implements Listener {
                 }
             } else {
                 for (String ability : abilityList) {
-                    o.getScore(LootUtils.hex("&r" + ability)).setScore(score);
+                    o.getScore(LootUtil.hex("&r" + ability)).setScore(score);
                     score += 1;
                 }
-                o.getScore(LootUtils.hex("&e&lAbilities:")).setScore(score);
+                o.getScore(LootUtil.hex("&e&lAbilities:")).setScore(score);
                 if (plugin.getConfig().getBoolean("showHealthOnScoreBoard")) {
                     score += 1;
                     float health = (float) ((Damageable) e).getHealth();
@@ -246,7 +247,7 @@ public class GUI implements Listener {
                     o.getScore(roundOff + "/" + maxHealth).setScore(score);
                     score += 1;
 
-                    o.getScore(LootUtils.hex("&e&lHealth:")).setScore(score);
+                    o.getScore(LootUtil.hex("&e&lHealth:")).setScore(score);
                 }
             }
 
@@ -284,7 +285,7 @@ public class GUI implements Listener {
         text = text.replace("<health>", String.valueOf(roundHealth));
         text = text.replace("<maxHealth>", String.valueOf(maxHealth));
 
-        return LootUtils.hex(text);
+        return LootUtil.hex(text);
     }
 
     public void setName(Entity ent) {
@@ -320,9 +321,9 @@ public class GUI implements Listener {
             String prefix = plugin.getConfig().getString("namePrefix");
             if (plugin.getConfig().contains("levelPrefixes." + oldMobAbilityList.size()))
                 prefix = plugin.getConfig().getString("levelPrefixes." + oldMobAbilityList.size());
-            prefix = LootUtils.hex(prefix);
+            prefix = LootUtil.hex(prefix);
             title = title.replace("<prefix>", prefix.substring(0, 1).toUpperCase() + prefix.substring(1));
-            title = LootUtils.hex(title);
+            title = LootUtil.hex(title);
         } catch (Exception x) {
             plugin.getLogger().log(Level.SEVERE, x.getMessage());
             x.printStackTrace();

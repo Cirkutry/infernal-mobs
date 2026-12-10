@@ -1,4 +1,4 @@
-package dev.is_a.kre0lidge.infernalmobs;
+package dev.is_a.kre0lidge.infernalmobs.util;
 
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.LivingEntity;

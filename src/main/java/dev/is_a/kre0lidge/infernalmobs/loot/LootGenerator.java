@@ -1,7 +1,7 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
 import net.md_5.bungee.api.ChatColor;
 
 import java.util.ArrayList;
@@ -111,7 +111,7 @@ public class LootGenerator {
     private String getName(int loot, ItemStack stack) {
         String name = lootFile.getString("loot." + loot + ".name");
         if (name != null) {
-            name = LootUtils.hex(name);
+            name = LootUtil.hex(name);
         }
         return name;
     }

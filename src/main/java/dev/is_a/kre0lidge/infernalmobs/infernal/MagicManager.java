@@ -1,9 +1,8 @@
 package dev.is_a.kre0lidge.infernalmobs.infernal;
 
-import dev.is_a.kre0lidge.infernalmobs.ArrowHomingTask;
-import dev.is_a.kre0lidge.infernalmobs.GUI;
-import dev.is_a.kre0lidge.infernalmobs.InfernalMob;
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
+import dev.is_a.kre0lidge.infernalmobs.gui.GUI;
+import dev.is_a.kre0lidge.infernalmobs.util.ArrowHomingTask;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -160,11 +159,11 @@ public class MagicManager {
                         plugin.getLogger().log(Level.WARNING, "Infernal Mobs can't find mob type: " + mobName + "!");
                         return;
                     }
-                    InfernalMob newMob;
+                    Mob newMob;
                     if (aList.contains("1up")) {
-                        newMob = new InfernalMob(newEnt, newEnt.getUniqueId(), true, aList, 2, plugin.getEffect());
+                        newMob = new Mob(newEnt, newEnt.getUniqueId(), true, aList, 2, plugin.getEffect());
                     } else {
-                        newMob = new InfernalMob(newEnt, newEnt.getUniqueId(), true, aList, 1, plugin.getEffect());
+                        newMob = new Mob(newEnt, newEnt.getUniqueId(), true, aList, 1, plugin.getEffect());
                     }
                     if (aList.contains("flying")) {
                         plugin.makeFly(newEnt);

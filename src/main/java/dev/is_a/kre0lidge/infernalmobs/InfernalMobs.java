@@ -2,13 +2,16 @@ package dev.is_a.kre0lidge.infernalmobs;
 
 import dev.is_a.kre0lidge.infernalmobs.command.CommandManager;
 import dev.is_a.kre0lidge.infernalmobs.config.FileManager;
+import dev.is_a.kre0lidge.infernalmobs.event.SpawnEvent;
+import dev.is_a.kre0lidge.infernalmobs.gui.GUI;
 import dev.is_a.kre0lidge.infernalmobs.infernal.MagicManager;
+import dev.is_a.kre0lidge.infernalmobs.infernal.Mob;
 import dev.is_a.kre0lidge.infernalmobs.listeners.EventListener;
 import dev.is_a.kre0lidge.infernalmobs.loot.ConsumeEffectHandler;
 import dev.is_a.kre0lidge.infernalmobs.loot.DiviningStaff;
 import dev.is_a.kre0lidge.infernalmobs.loot.LootManager;
 import dev.is_a.kre0lidge.infernalmobs.loot.PotionEffectHandler;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -62,7 +65,7 @@ import org.bukkit.util.Vector;
 public class InfernalMobs extends JavaPlugin implements Listener {
     GUI gui;
     public long serverTime = 0L;
-    public ArrayList<InfernalMob> infernalList = new ArrayList<>();
+    public ArrayList<Mob> infernalList = new ArrayList<>();
     private FileManager fileManager;
     public FileConfiguration saveFile;
     public FileConfiguration lootFile;
@@ -72,7 +75,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     private PotionEffectHandler potionEffectHandler;
     private ConsumeEffectHandler consumeEffectHandler;
     private LootManager lootManager;
-    private LootUtils lootUtils;
+    private LootUtil lootUtils;
     private DiviningStaff diviningStaff;
     private final MagicManager magic = new MagicManager(this);
 
@@ -192,11 +195,11 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                     aList = getAbilitiesAmount(ent);
                 }
             }
-            InfernalMob newMob;
+            Mob newMob;
             if (aList.contains("1up")) {
-                newMob = new InfernalMob(ent, id, true, aList, 2, getEffect());
+                newMob = new Mob(ent, id, true, aList, 2, getEffect());
             } else {
-                newMob = new InfernalMob(ent, id, true, aList, 1, getEffect());
+                newMob = new Mob(ent, id, true, aList, 1, getEffect());
             }
             if (aList.contains("flying")) {
                 makeFly(ent);
@@ -247,13 +250,11 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                                 return;
                                             }
                                         }
-                                        InfernalMob newMob;
+                                        Mob newMob;
                                         if (aList.contains("1up")) {
-                                            newMob = new InfernalMob(
-                                                    e, id, true, aList, 2, InfernalMobs.this.getEffect());
+                                            newMob = new Mob(e, id, true, aList, 2, InfernalMobs.this.getEffect());
                                         } else {
-                                            newMob = new InfernalMob(
-                                                    e, id, true, aList, 1, InfernalMobs.this.getEffect());
+                                            newMob = new Mob(e, id, true, aList, 1, InfernalMobs.this.getEffect());
                                         }
 
                                         SpawnEvent infernalEvent = new SpawnEvent(e, newMob);
@@ -277,7 +278,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                                 int index = randomGenerator.nextInt(spawnMessageList.size());
                                                 String spawnMessage = spawnMessageList.get(index);
 
-                                                spawnMessage = LootUtils.hex(spawnMessage);
+                                                spawnMessage = LootUtil.hex(spawnMessage);
                                                 if (e.getCustomName() != null) {
                                                     spawnMessage = spawnMessage.replace("mob", e.getCustomName());
                                                 } else {
@@ -321,7 +322,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         if (getConfig().getBoolean("healthByPower")) {
             int mobIndex = idSearch(ent.getUniqueId());
             try {
-                InfernalMob m = this.infernalList.get(mobIndex);
+                Mob m = this.infernalList.get(mobIndex);
                 setHealth = (float) (maxHealth * m.abilityList.size());
             } catch (Exception e) {
                 setHealth = (float) (maxHealth * 5.0D);
@@ -406,7 +407,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         }
         chest.addUnsafeEnchantment(org.bukkit.enchantments.Enchantment.PROTECTION, new Random().nextInt(10) + 1);
         ItemMeta m = skull.getItemMeta();
-        m.setDisplayName(LootUtils.hex("&fGhost Head"));
+        m.setDisplayName(LootUtil.hex("&fGhost Head"));
         skull.setItemMeta(m);
         g.getEquipment().setHelmet(skull);
         g.getEquipment().setChestplate(chest);
@@ -432,11 +433,11 @@ public class InfernalMobs extends JavaPlugin implements Listener {
             aList.add("sapper");
             aList.add("confusing");
         }
-        InfernalMob newMob;
+        Mob newMob;
         if (evil) {
-            newMob = new InfernalMob(g, g.getUniqueId(), false, aList, 1, "smoke:2:12");
+            newMob = new Mob(g, g.getUniqueId(), false, aList, 1, "smoke:2:12");
         } else {
-            newMob = new InfernalMob(g, g.getUniqueId(), false, aList, 1, "cloud:0:8");
+            newMob = new Mob(g, g.getUniqueId(), false, aList, 1, "cloud:0:8");
         }
         this.infernalList.add(newMob);
     }
@@ -515,8 +516,8 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     private void showEffect() {
         try {
             scoreCheck();
-            ArrayList<InfernalMob> tmp = (ArrayList<InfernalMob>) infernalList.clone();
-            for (InfernalMob m : tmp) {
+            ArrayList<Mob> tmp = (ArrayList<Mob>) infernalList.clone();
+            for (Mob m : tmp) {
                 final Entity mob = m.entity;
                 UUID id = mob.getUniqueId();
                 int index = idSearch(id);
@@ -556,7 +557,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
                                 }
                             } else if (ability.equals("1up")) {
                                 if (((org.bukkit.entity.Damageable) mob).getHealth() <= 5) {
-                                    InfernalMob oneUpper = infernalList.get(index);
+                                    Mob oneUpper = infernalList.get(index);
                                     if (oneUpper.lives > 1) {
                                         ((LivingEntity) mob)
                                                 .setHealth(((LivingEntity) mob)
@@ -786,8 +787,8 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     public int idSearch(UUID id) {
-        InfernalMob idMob = null;
-        for (InfernalMob mob : this.infernalList) {
+        Mob idMob = null;
+        for (Mob mob : this.infernalList) {
             if (mob.id.equals(id)) {
                 idMob = mob;
             }
@@ -799,7 +800,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
     }
 
     public List<String> findMobAbilities(UUID id) {
-        for (InfernalMob mob : this.infernalList) {
+        for (Mob mob : this.infernalList) {
             if (mob.id.equals(id)) {
                 return mob.abilityList;
             }
@@ -1113,7 +1114,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         return lootManager.getItem(loot);
     }
 
-    public LootUtils getLootUtils() {
+    public LootUtil getLootUtils() {
         return this.lootUtils;
     }
 
@@ -1125,7 +1126,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         return this.consumeEffectHandler;
     }
 
-    public ArrayList<InfernalMob> getInfernalList() {
+    public ArrayList<Mob> getInfernalList() {
         return this.infernalList;
     }
 
@@ -1161,7 +1162,7 @@ public class InfernalMobs extends JavaPlugin implements Listener {
         this.saveFile = saveFile;
     }
 
-    public void setLootUtils(LootUtils lootUtils) {
+    public void setLootUtils(LootUtil lootUtils) {
         this.lootUtils = lootUtils;
     }
 

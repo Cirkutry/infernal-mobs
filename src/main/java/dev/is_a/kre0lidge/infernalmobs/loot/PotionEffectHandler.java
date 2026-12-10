@@ -1,7 +1,7 @@
 package dev.is_a.kre0lidge.infernalmobs.loot;
 
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
-import dev.is_a.kre0lidge.infernalmobs.utils.LootUtils;
+import dev.is_a.kre0lidge.infernalmobs.util.LootUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,7 +45,7 @@ public class PotionEffectHandler {
         for (Map<?, ?> potionConfig : potionEffects) {
             String potionTypeName = String.valueOf(potionConfig.get("type"));
 
-            PotionEffectType potionEffectType = LootUtils.getPotionEffectType(potionTypeName);
+            PotionEffectType potionEffectType = LootUtil.getPotionEffectType(potionTypeName);
             if (potionEffectType == null) {
                 continue;
             }
@@ -117,7 +117,7 @@ public class PotionEffectHandler {
                     if (potionEffects != null && !potionEffects.isEmpty()) {
                         for (Map<?, ?> potionConfig : potionEffects) {
                             String potionTypeName = String.valueOf(potionConfig.get("type"));
-                            PotionEffectType effectType = LootUtils.getPotionEffectType(potionTypeName);
+                            PotionEffectType effectType = LootUtil.getPotionEffectType(potionTypeName);
                             if (effectType != null) {
                                 shouldHaveEffect.put(effectType, true);
                             }
@@ -144,7 +144,7 @@ public class PotionEffectHandler {
                     if (potionEffects != null && !potionEffects.isEmpty()) {
                         for (Map<?, ?> potionConfig : potionEffects) {
                             String potionTypeName = String.valueOf(potionConfig.get("type"));
-                            PotionEffectType effectType = LootUtils.getPotionEffectType(potionTypeName);
+                            PotionEffectType effectType = LootUtil.getPotionEffectType(potionTypeName);
                             if (effectType != null) {
                                 shouldHaveEffect.put(effectType, true);
                             }

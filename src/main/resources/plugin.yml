@@ -1,7 +1,7 @@
 name: InfernalMobsReloaded
 main: dev.is_a.kre0lidge.infernalmobs.InfernalMobs
 version: 1.0
-api-version: 1.21.11
+api-version: 26.3
 authors: [Eliminator, Kre0lidge]
 description: Reloaded Infernal Mobs makes mobs in your server have special abilities!
 

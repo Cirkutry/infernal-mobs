@@ -1,4 +1,4 @@
-package dev.is_a.kre0lidge.infernalmobs.utils;
+package dev.is_a.kre0lidge.infernalmobs.util;
 
 import net.md_5.bungee.api.ChatColor;
 
@@ -14,7 +14,7 @@ import org.bukkit.potion.PotionEffectType;
 /**
  * Utility methods for loot processing and manipulation
  */
-public class LootUtils {
+public class LootUtil {
 
     /**
      * Parses integer values from string ranges (e.g., "1-5" or "3")

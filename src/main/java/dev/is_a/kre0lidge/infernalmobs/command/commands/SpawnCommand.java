@@ -1,9 +1,9 @@
 package dev.is_a.kre0lidge.infernalmobs.command.commands;
 
-import dev.is_a.kre0lidge.infernalmobs.InfernalMob;
 import dev.is_a.kre0lidge.infernalmobs.InfernalMobs;
 import dev.is_a.kre0lidge.infernalmobs.command.CommandUtils;
 import dev.is_a.kre0lidge.infernalmobs.config.LocaleManager;
+import dev.is_a.kre0lidge.infernalmobs.infernal.Mob;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,12 +59,12 @@ public class SpawnCommand extends BaseCommand {
         try {
             EntityType entityType = EntityType.valueOf(mob.toUpperCase());
             Entity ent = l.getWorld().spawnEntity(l, entityType);
-            InfernalMob newMob;
+            Mob newMob;
             UUID id = ent.getUniqueId();
             if (abList.contains("1up")) {
-                newMob = new InfernalMob(ent, id, true, abList, 2, plugin.getEffect());
+                newMob = new Mob(ent, id, true, abList, 2, plugin.getEffect());
             } else {
-                newMob = new InfernalMob(ent, id, true, abList, 1, plugin.getEffect());
+                newMob = new Mob(ent, id, true, abList, 1, plugin.getEffect());
             }
             if (abList.contains("flying")) {
                 plugin.makeFly(ent);

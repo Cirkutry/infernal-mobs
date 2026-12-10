@@ -1,19 +1,19 @@
-package dev.is_a.kre0lidge.infernalmobs;
+package dev.is_a.kre0lidge.infernalmobs.infernal;
 
 import java.util.List;
 import java.util.UUID;
 
 import org.bukkit.entity.Entity;
 
-public class InfernalMob {
+public class Mob {
     private boolean infernal;
     public Entity entity;
-    UUID id;
-    int lives;
-    String effect;
-    List<String> abilityList;
+    public UUID id;
+    public int lives;
+    public String effect;
+    public List<String> abilityList;
 
-    public InfernalMob(Entity type, UUID i, boolean in, List<String> l, int li, String e) {
+    public Mob(Entity type, UUID i, boolean in, List<String> l, int li, String e) {
         this.entity = type;
         this.id = i;
         this.infernal = in;
@@ -27,7 +27,7 @@ public class InfernalMob {
                 + this.abilityList;
     }
 
-    void setLives(int i) {
+    public void setLives(int i) {
         this.lives = i;
     }
 }

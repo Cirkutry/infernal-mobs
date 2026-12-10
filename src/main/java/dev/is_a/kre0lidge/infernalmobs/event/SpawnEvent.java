@@ -1,4 +1,6 @@
-package dev.is_a.kre0lidge.infernalmobs;
+package dev.is_a.kre0lidge.infernalmobs.event;
+
+import dev.is_a.kre0lidge.infernalmobs.infernal.Mob;
 
 import org.bukkit.entity.Entity;
 import org.bukkit.event.Cancellable;
@@ -8,10 +10,10 @@ import org.bukkit.event.HandlerList;
 public class SpawnEvent extends Event implements Cancellable {
     private static final HandlerList handlers = new HandlerList();
     private Entity ent;
-    private InfernalMob infernal;
+    private Mob infernal;
     private boolean cancelled;
 
-    public SpawnEvent(Entity ent, InfernalMob infernal) {
+    public SpawnEvent(Entity ent, Mob infernal) {
         this.ent = ent;
         this.infernal = infernal;
     }
@@ -20,7 +22,7 @@ public class SpawnEvent extends Event implements Cancellable {
         return this.ent;
     }
 
-    public InfernalMob getInfernal() {
+    public Mob getInfernal() {
         return this.infernal;
     }
 

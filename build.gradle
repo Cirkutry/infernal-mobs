@@ -7,14 +7,26 @@ group = 'dev.is_a.kre0lidge.infernalmobs'
 version = '1.0.0'
 
 repositories {
+    mavenCentral()
     maven {
         name = 'papermc'
         url = uri('https://repo.papermc.io/repository/maven-public/')
     }
 }
 
+configurations {
+    library
+    compileOnly.extendsFrom library
+}
+
 dependencies {
-  compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
+
+    library 'org.incendo:cloud-paper:2.0.0-beta.10'
+    library 'org.incendo:cloud-annotations:2.0.0'
+    library 'org.incendo:cloud-minecraft-extras:2.0.0-beta.10'
+
+    library 'de.exlll:configlib-paper:4.8.1'
 }
 
 java {
@@ -34,5 +46,5 @@ spotless {
         cleanthat()
         palantirJavaFormat()
         importOrder('', '\\n', 'java|javax', '\\n', 'org.bukkit|io.papermc', '\\n', '\\#')
-  }
+    }
 }
