@@ -9,13 +9,17 @@
 </div>
 
 > [!CAUTION]
-> This fork is currently under active development and as such it is not yet recommended for use on production servers.
+> This fork is currently not under active development. Despite some new features being added and bugs squashed, it largely still relies on legacy code that needs to be built from scratch to get something akin to a modern alternative. As such it will remain without updates for the near future.
 
-This project is a fork of the [original](https://www.spigotmc.org/resources/infernal-mobs.2156/) Infernal Mobs plugin, with new functionality.
+This project is a fork of the [original](https://www.spigotmc.org/resources/infernal-mobs.2156/) Infernal Mobs plugin.
+
+### 📥 Download
+
+See this [nightly.link](https://nightly.link/Cirkutry/infernal-mobs/workflows/build/main/infernal-mobs-1.0.0.zip) to download the latest artifact built on Github Actions.
 
 ### 📦 Version Compatibility
 
-Currently being tested on `26.3`. Support for lower versions are currently planned.
+Currently works only on `Paper 26.3` and above. See original project for older/Spigot version support.
 
 ### LICENSE
 
